@@ -92,20 +92,12 @@ function switchActivePlayer() {
 }
 
 function startCollisionPhase() {
-  console.log('Starting collision phase');
   gameState.phase = 'collision';
   document.getElementById('shop').style.display = 'none';
   document.getElementById('opponent-grid').style.display = 'grid';
-
-  // Create fresh opponent grid with cells
-  console.log('Creating opponent grid');
   gridManager.createGrid('opponent-grid', 12);
-
-  console.log('Loading opponent');
-  opponentManager.gridManager = gridManager; // Give opponent manager access to grid manager
+  opponentManager.gridManager = gridManager;
   opponentManager.loadOpponent(gameState.level);
-  
-  // Hide preparation controls, show combat controls
   document.getElementById('end-phase').style.display = 'none';
   document.getElementById('end-turn').style.display = 'none';
   document.getElementById('advance-combat').style.display = 'inline-block';

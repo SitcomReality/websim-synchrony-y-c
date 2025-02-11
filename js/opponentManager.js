@@ -17,13 +17,8 @@ export class OpponentManager {
     }
 
     loadOpponent(level) {
-      console.log('Loading opponent for level:', level);
-      
       const tier = Math.floor((level - 1) / 3) + 1;
       const difficulty = (level - 1) % 3;  // 0: normal, 1: +1, 2: +2
-
-      console.log('Calculated tier:', tier, 'difficulty:', difficulty);
-
       const availableOpponents = this.opponents[tier];
       if (!availableOpponents || availableOpponents.length === 0) {
         console.error(`No opponents available for tier ${tier}`);
@@ -31,9 +26,7 @@ export class OpponentManager {
       }
 
       const selectedOpponent = availableOpponents[Math.floor(Math.random() * availableOpponents.length)];
-      console.log('Selected opponent:', selectedOpponent);
 
-      // Ensure grid is initialized with cells before populating
       this.gridManager.createGrid('opponent-grid', 12);
       
       this.populateOpponentGrid(selectedOpponent, difficulty);
@@ -50,8 +43,6 @@ export class OpponentManager {
 
     // Clear the grid before populating
     opponentGrid.innerHTML = '';
-
-    console.log('Current opponent grid HTML:', opponentGrid.innerHTML);
 
     // Ensure grid has cells
     if (!opponentGrid.querySelector('.grid-cell')) {
