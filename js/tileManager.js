@@ -22,6 +22,7 @@ export class TileManager {
     tile.className = 'tile';
     tile.dataset.force = force;
     tile.dataset.state = state;
+    tile.setAttribute('draggable', 'true');
     
     tile.innerHTML = `
       <div class="force">${force}</div>
