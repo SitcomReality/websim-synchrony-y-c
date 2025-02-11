@@ -1,7 +1,6 @@
 .tile {
   width: var(--grid-cell-size);
   height: var(--grid-cell-size);
-  background: var(--accent-color);
   border: 2px solid var(--border-color);
   border-radius: 4px;
   cursor: grab;
@@ -14,6 +13,30 @@
   
   position: relative;
   transition: transform 0.2s;
+  color: white;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+/* Force-based styling */
+.tile[data-force="Matter"] {
+  background: linear-gradient(135deg, #4a4a7f 0%, #2a2a4f 100%);
+}
+
+.tile[data-force="Energy"] {
+  background: linear-gradient(135deg, #7f4a4a 0%, #4f2a2a 100%);
+}
+
+.tile[data-force="Aether"] {
+  background: linear-gradient(135deg, #4a7f4a 0%, #2a4f2a 100%);
+}
+
+/* State-based styling */
+.tile[data-state="Stable"] {
+  border-style: solid;
+}
+
+.tile[data-state="Chaotic"] {
+  border-style: dashed;
 }
 
 .tile:hover {
@@ -23,6 +46,19 @@
 .tile.dragging {
   opacity: 0.5;
   cursor: grabbing;
+}
+
+.tile .name {
+  font-size: 0.8em;
+  text-align: center;
+  padding: 2px 4px;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 90%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .tile .stats {
@@ -36,11 +72,11 @@
 }
 
 .tile .attack {
-  color: #f55;
+  color: #ff9999;
 }
 
 .tile .health {
-  color: #5f5;
+  color: #99ff99;
 }
 
 .tile .force {

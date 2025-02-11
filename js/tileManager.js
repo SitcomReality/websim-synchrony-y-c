@@ -23,7 +23,7 @@ export class TileManager {
     };
   }
 
-  createTileElement(id, { force, state, attack, health }) {
+  createTileElement(id, { name, force, state, attack, health }) {
     const tile = document.createElement('div');
     tile.id = id;
     tile.className = 'tile';
@@ -34,6 +34,7 @@ export class TileManager {
     tile.innerHTML = `
       <div class="force">${force}</div>
       <div class="state">${state}</div>
+      <div class="name">${name}</div>
       <div class="stats">
         <span class="attack">A:${attack}</span>
         <span class="health">H:${health}</span>
