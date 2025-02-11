@@ -1,0 +1,8 @@
+.inventory {
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+  min-height: var(--grid-cell-size);
+  background: var(--secondary-color);
+  border-radius: 4px;
+}

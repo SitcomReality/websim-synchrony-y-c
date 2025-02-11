@@ -1,0 +1,74 @@
+:root {
+  --primary-color: #2a2a35;
+  --secondary-color: #454557;
+  --accent-color: #7171d1;
+  --text-color: #e0e0ff;
+  --border-color: #555577;
+  
+  --grid-cell-size: 80px;
+  --grid-gap: 4px;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: var(--primary-color);
+  color: var(--text-color);
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+#start-screen {
+  text-align: center;
+  padding: 40px;
+}
+
+#start-screen button {
+  font-size: 1.2em;
+  margin: 10px;
+  padding: 10px 20px;
+  background: var(--accent-color);
+  border: none;
+  color: white;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+#game-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+#stats {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+  background: var(--secondary-color);
+  border-radius: 4px;
+}
+
+#controls {
+  text-align: center;
+  padding: 10px;
+}
+
+button {
+  background: var(--accent-color);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(1.1);
+}
+
+button:disabled {
+  background: #666;
+  cursor: not-allowed;
+}

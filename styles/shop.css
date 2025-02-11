@@ -1,0 +1,20 @@
+#shop {
+  background: var(--secondary-color);
+  padding: 10px;
+  border-radius: 4px;
+}
+
+#shop-tiles {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.shop-tile {
+  cursor: pointer;
+}
+
+.shop-tile:hover {
+  transform: translateY(-4px);
+}

@@ -1,0 +1,26 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, var(--grid-cell-size));
+  grid-template-rows: repeat(3, var(--grid-cell-size));
+  gap: var(--grid-gap);
+  padding: 10px;
+  background: var(--secondary-color);
+  border-radius: 4px;
+}
+
+.grid-cell {
+  background: rgba(0,0,0,0.2);
+  border: 2px solid var(--border-color);
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.grid-cell.valid-drop {
+  background: rgba(0,255,0,0.1);
+  border-color: #7f7;
+}
+
+.grid-cell.invalid-drop {
+  background: rgba(255,0,0,0.1);
+  border-color: #f77;
+}

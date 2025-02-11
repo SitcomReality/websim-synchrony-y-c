@@ -1,0 +1,49 @@
+<html>
+<head>
+  <title>Synchrony Y-C</title>
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/grid.css">
+  <link rel="stylesheet" href="styles/tile.css">
+  <link rel="stylesheet" href="styles/shop.css">
+  <link rel="stylesheet" href="styles/inventory.css">
+</head>
+<body>
+  <div id="start-screen">
+    <h1>Synchrony Y-C</h1>
+    <button onclick="startGame(1)">1 Player</button>
+    <button onclick="startGame(2)">2 Players</button>
+  </div>
+
+  <div id="game-screen" style="display:none">
+    <div id="stats">
+      <div id="level-display">Level: <span id="level">1</span> (Tier <span id="tier">1</span>)</div>
+      <div id="tachyons">Tachyons: <span id="current-tachyons">3</span>/<span id="max-tachyons">3</span></div>
+    </div>
+
+    <div id="player1-section">
+      <div id="player1-grid" class="grid"></div>
+      <div id="player1-inventory" class="inventory"></div>
+    </div>
+
+    <div id="player2-section" style="display:none">
+      <div id="player2-grid" class="grid"></div>
+      <div id="player2-inventory" class="inventory"></div>
+    </div>
+
+    <div id="bottom-section">
+      <div id="shop">
+        <div id="shop-tiles"></div>
+        <button id="refresh-shop">Refresh Shop (1 Tachyon)</button>
+      </div>
+      <div id="opponent-grid" class="grid" style="display:none"></div>
+    </div>
+
+    <div id="controls">
+      <button id="end-phase">End Preparation</button>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>

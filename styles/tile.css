@@ -1,0 +1,58 @@
+.tile {
+  width: var(--grid-cell-size);
+  height: var(--grid-cell-size);
+  background: var(--accent-color);
+  border: 2px solid var(--border-color);
+  border-radius: 4px;
+  cursor: grab;
+  user-select: none;
+  
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  
+  position: relative;
+  transition: transform 0.2s;
+}
+
+.tile:hover {
+  transform: scale(1.05);
+}
+
+.tile.dragging {
+  opacity: 0.5;
+  cursor: grabbing;
+}
+
+.tile .stats {
+  position: absolute;
+  bottom: 4px;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 4px;
+  font-size: 0.8em;
+}
+
+.tile .attack {
+  color: #f55;
+}
+
+.tile .health {
+  color: #5f5;
+}
+
+.tile .force {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  font-size: 0.7em;
+}
+
+.tile .state {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  font-size: 0.7em;
+}
