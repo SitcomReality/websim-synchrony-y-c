@@ -22,6 +22,7 @@ window.startGame = (playerCount) => {
     document.getElementById('player2-inventory').style.display = 'grid';
     document.getElementById('player2-tachyons').style.display = 'block';
     document.body.classList.add('current-player-1');
+    document.querySelector('#player1-section').classList.add('active');
     document.getElementById('end-turn').style.display = 'inline-block';  
     document.getElementById('end-phase').style.display = 'none';  
   }
@@ -54,6 +55,12 @@ function setupEventListeners() {
     }
   });
 
+  document.getElementById('advance-combat').addEventListener('click', () => {
+    if (gameState.phase === 'collision') {
+      endCollisionPhase();
+    }
+  });
+
   document.getElementById('refresh-shop').addEventListener('click', () => {
     shopManager.refreshShop();
     updateDisplay();
@@ -62,14 +69,14 @@ function setupEventListeners() {
 
 function switchActivePlayer() {
   gameState.switchPlayer();
-  document.body.classList.toggle('current-player-1');
-  document.body.classList.toggle('current-player-2');
+  document.body.classList.remove('current-player-1', 'current-player-2');
+  document.body.classList.add(`current-player-${gameState.currentPlayer}`);
   
   // Update active section highlighting
-  document.querySelector('.player-section.active').classList.remove('active');
+  document.querySelectorAll('.player-section').forEach(section => section.classList.remove('active'));
   document.getElementById(`player${gameState.currentPlayer}-section`).classList.add('active');
   
-  // Toggle end buttons visibility based on current player
+  // Toggle buttons based on current player
   if (gameState.currentPlayer === 1) {
     document.getElementById('end-turn').style.display = 'inline-block';
     document.getElementById('end-phase').style.display = 'none';
@@ -92,13 +99,10 @@ function startCollisionPhase() {
   // Load opponent tiles
   opponentManager.loadOpponent(gameState.level);
   
-  // Hide controls during collision
+  // Hide preparation controls, show combat controls
   document.getElementById('end-phase').style.display = 'none';
   document.getElementById('end-turn').style.display = 'none';
-  
-  setTimeout(() => {
-    endCollisionPhase();
-  }, 2000);
+  document.getElementById('advance-combat').style.display = 'inline-block';
 }
 
 function endCollisionPhase() {
@@ -106,17 +110,18 @@ function endCollisionPhase() {
   gameState.phase = 'preparation';
   document.getElementById('shop').style.display = 'block';
   document.getElementById('opponent-grid').style.display = 'none';
+  document.getElementById('advance-combat').style.display = 'none';
   
-  // Restore appropriate control button
-  if (gameState.playerCount === 1) {
-    document.getElementById('end-phase').style.display = 'inline-block';
-  } else {
+  // Reset to player 1's turn in 2 player mode
+  if (gameState.playerCount === 2) {
+    gameState.currentPlayer = 1;
     document.body.classList.remove('current-player-2');
     document.body.classList.add('current-player-1');
-    document.getElementById('end-turn').style.display = 'inline-block';
-    
-    document.querySelector('.player-section.active').classList.remove('active');
+    document.querySelectorAll('.player-section').forEach(section => section.classList.remove('active'));
     document.getElementById('player1-section').classList.add('active');
+    document.getElementById('end-turn').style.display = 'inline-block';
+  } else {
+    document.getElementById('end-phase').style.display = 'inline-block';
   }
   
   shopManager.refreshShop();
