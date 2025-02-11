@@ -40,6 +40,13 @@
   border-style: dashed;
 }
 
+body[data-phase="collision"] .tile {
+  cursor: default !important;
+  pointer-events: auto !important;
+  user-drag: none !important;
+  -webkit-user-drag: none !important;
+}
+
 .tile:hover {
   transform: scale(2);
   overflow: visible;

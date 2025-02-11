@@ -8,6 +8,12 @@ export class DragDropManager {
 
   setupDragAndDrop() {
     document.addEventListener('dragstart', (e) => {
+      // Prevent dragging during collision phase
+      if (this.gameState.phase === 'collision') {
+        e.preventDefault();
+        return;
+      }
+
       if (e.target.classList.contains('tile')) {
         e.target.classList.add('dragging');
         e.dataTransfer.setData('text/plain', e.target.id);
@@ -54,6 +60,9 @@ export class DragDropManager {
   }
 
   isValidDropTarget(target) {
+    // Prevent drops during collision phase
+    if (this.gameState.phase === 'collision') return false;
+
     // Get source and target info
     const draggingTile = document.querySelector('.tile.dragging');
     if (!draggingTile) return false;

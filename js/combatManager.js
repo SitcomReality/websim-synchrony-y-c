@@ -93,7 +93,7 @@ export class CombatManager {
   buildAttackQueue() {
     this.attackQueue = [];
 
-    // Add player 1 tiles
+    // Add player 1 tiles that still exist and have attack > 0
     this.addTilesToQueue(this.gridManager.grids.player1, "player");
 
     // Add player 2 tiles if applicable
@@ -110,15 +110,37 @@ export class CombatManager {
 
   addTilesToQueue(grid, team) {
     grid.querySelectorAll(".tile").forEach((tile) => {
-      // Only add tiles with attack > 0 to the queue
-      const attack = parseInt(tile.querySelector('.attack').textContent.split(':')[1], 10);
-      if (attack > 0) {
-        this.attackQueue.push({
-          tile,
-          team,
-        });
+      // Only add tiles that still exist in the DOM and have attack > 0
+      if (document.body.contains(tile)) {
+        const attack = parseInt(tile.querySelector('.attack').textContent.split(':')[1], 10);
+        if (attack > 0) {
+          this.attackQueue.push({
+            tile,
+            team,
+          });
+        }
       }
     });
+  }
+
+  findTarget(attacker, team) {
+    // Verify attacker still exists
+    if (!document.body.contains(attacker)) return null;
+
+    const opponentGrid =
+      team === "player"
+        ? this.gridManager.grids.opponent
+        : this.gameState.playerCount === 2
+        ? Math.random() > 0.5
+          ? this.gridManager.grids.player1
+          : this.gridManager.grids.player2
+        : this.gridManager.grids.player1;
+
+    // Find first existing tile in opponent's grid
+    const availableTargets = Array.from(opponentGrid.querySelectorAll(".tile"))
+      .filter(tile => document.body.contains(tile));
+    
+    return availableTargets.length > 0 ? availableTargets[0] : null;
   }
 
   async nextCombatTurn() {
@@ -133,7 +155,15 @@ export class CombatManager {
         return;
       }
     }
+
     const attackerInfo = this.attackQueue.shift();
+    
+    // Verify attacker still exists before proceeding
+    if (!document.body.contains(attackerInfo.tile)) {
+      this.nextCombatTurn();
+      return;
+    }
+
     const attacker = attackerInfo.tile;
     const team = attackerInfo.team;
 
@@ -144,20 +174,6 @@ export class CombatManager {
     } else {
       this.nextCombatTurn(); // Skip if no target
     }
-  }
-
-  findTarget(attacker, team) {
-    const opponentGrid =
-      team === "player"
-        ? this.gridManager.grids.opponent
-        : this.gameState.playerCount === 2
-        ? Math.random() > 0.5
-          ? this.gridManager.grids.player1
-          : this.gridManager.grids.player2
-        : this.gridManager.grids.player1;
-
-    // Basic targeting logic: find the first tile in the opponent's grid
-    return opponentGrid.querySelector(".tile");
   }
 
   async performAttack(attacker, target) {

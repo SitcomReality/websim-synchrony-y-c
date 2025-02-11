@@ -93,6 +93,7 @@ function switchActivePlayer() {
 
 function startCollisionPhase() {
   gameState.phase = 'collision';
+  document.body.dataset.phase = 'collision';
   document.getElementById('shop').style.display = 'none';
   document.getElementById('opponent-grid').style.display = 'grid';
   gridManager.createGrid('opponent-grid', 12);
@@ -101,12 +102,19 @@ function startCollisionPhase() {
   document.getElementById('end-phase').style.display = 'none';
   document.getElementById('end-turn').style.display = 'none';
   document.getElementById('advance-combat').style.display = 'inline-block';
+  
+  // In 2 player mode, make both player sections active during collision
+  if (gameState.playerCount === 2) {
+    document.querySelectorAll('.player-section').forEach(section => section.classList.add('active'));
+  }
+  
   combatManager.startCollisionPhase();
 }
 
 function endCollisionPhase() {
   gameState.advanceLevel();
   gameState.phase = 'preparation';
+  document.body.dataset.phase = 'preparation';
   document.getElementById('shop').style.display = 'block';
   document.getElementById('opponent-grid').style.display = 'none';
   document.getElementById('advance-combat').style.display = 'none';
