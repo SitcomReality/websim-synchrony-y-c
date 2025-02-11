@@ -1,7 +1,7 @@
-import { tier1Tiles } from './tiles-tier01.js';
-import { tier2Tiles } from './tiles-tier02.js';
-import { tier3Tiles } from './tiles-tier03.js';
-import { tier4Tiles } from './tiles-tier04.js';
+import { tier1Tiles } from '../tiles-tier01.js';
+import { tier2Tiles } from '../tiles-tier02.js';
+import { tier3Tiles } from '../tiles-tier03.js';
+import { tier4Tiles } from '../tiles-tier04.js';
 
 export class TileManager {
   constructor() {

@@ -10,7 +10,7 @@ let gridManager;
 let shopManager;
 let dragDropManager;
 
-function startGame(playerCount) {
+window.startGame = (playerCount) => {
   document.getElementById('start-screen').style.display = 'none';
   document.getElementById('game-screen').style.display = 'block';
   document.body.dataset.players = playerCount;
@@ -23,9 +23,7 @@ function startGame(playerCount) {
   }
 
   initGame(playerCount);
-}
-
-window.startGame = startGame;
+};
 
 function initGame(playerCount) {
   gameState = new GameState(playerCount);
@@ -62,9 +60,11 @@ function switchActivePlayer() {
   document.body.classList.toggle('current-player-1');
   document.body.classList.toggle('current-player-2');
   
+  // Update active section highlighting
   document.querySelector('.player-section.active').classList.remove('active');
   document.getElementById(`player${gameState.currentPlayer}-section`).classList.add('active');
   
+  // Toggle end buttons visibility based on current player
   if (gameState.currentPlayer === 1) {
     document.getElementById('end-turn').style.display = 'inline-block';
     document.getElementById('end-phase').style.display = 'none';
@@ -81,6 +81,7 @@ function startCollisionPhase() {
   document.getElementById('shop').style.display = 'none';
   document.getElementById('opponent-grid').style.display = 'grid';
   
+  // Hide controls during collision
   document.getElementById('end-phase').style.display = 'none';
   document.getElementById('end-turn').style.display = 'none';
   
@@ -95,6 +96,7 @@ function endCollisionPhase() {
   document.getElementById('shop').style.display = 'block';
   document.getElementById('opponent-grid').style.display = 'none';
   
+  // Restore appropriate control button
   if (gameState.playerCount === 1) {
     document.getElementById('end-phase').style.display = 'inline-block';
   } else {

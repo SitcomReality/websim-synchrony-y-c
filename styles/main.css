@@ -77,7 +77,11 @@ body {
   text-align: center;
   padding: 10px;
 }
-
+#bottom-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 button {
   background: var(--accent-color);
   color: white;
@@ -130,11 +134,4 @@ body[data-players="1"] #end-phase {
 .current-player-1 #end-turn,
 .current-player-2 #end-phase {
   display: inline-block;
-}
-
-#bottom-section {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
 }
