@@ -1,22 +1,29 @@
+import { tier1Tiles } from './tiles-tier01.js';
+import { tier2Tiles } from './tiles-tier02.js';
+import { tier3Tiles } from './tiles-tier03.js';
+import { tier4Tiles } from './tiles-tier04.js';
+
 export class TileManager {
   constructor() {
     this.tileCounter = 0;
+    this.allTiles = [
+      ...tier1Tiles,
+      ...tier2Tiles,
+      ...tier3Tiles,
+      ...tier4Tiles
+    ];
   }
 
-  createTile(force, state) {
+  createTile(template) {
     const id = `tile-${this.tileCounter++}`;
     return {
       id,
-      force,
-      state,
-      attack: Math.floor(Math.random() * 5) + 1,
-      health: Math.floor(Math.random() * 5) + 1,
-      cost: 3,
-      createElement: () => this.createTileElement(id, force, state)
+      ...template,
+      createElement: () => this.createTileElement(id, template)
     };
   }
 
-  createTileElement(id, force, state) {
+  createTileElement(id, { force, state, attack, health }) {
     const tile = document.createElement('div');
     tile.id = id;
     tile.className = 'tile';
@@ -28,11 +35,15 @@ export class TileManager {
       <div class="force">${force}</div>
       <div class="state">${state}</div>
       <div class="stats">
-        <span class="attack">A:${Math.floor(Math.random() * 5) + 1}</span>
-        <span class="health">H:${Math.floor(Math.random() * 5) + 1}</span>
+        <span class="attack">A:${attack}</span>
+        <span class="health">H:${health}</span>
       </div>
     `;
 
     return tile;
+  }
+
+  getAvailableTiers(currentTier) {
+    return this.allTiles.filter(tile => tile.tier <= currentTier);
   }
 }
