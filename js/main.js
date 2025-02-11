@@ -20,6 +20,8 @@ window.startGame = (playerCount) => {
     document.getElementById('player2-inventory').style.display = 'grid';
     document.getElementById('player2-tachyons').style.display = 'block';
     document.body.classList.add('current-player-1');
+    document.getElementById('end-turn').style.display = 'inline-block';  
+    document.getElementById('end-phase').style.display = 'none';  
   }
 
   initGame(playerCount);
