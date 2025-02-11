@@ -1,8 +1,26 @@
 .inventory {
-  display: flex;
-  gap: 10px;
+  display: grid;
+  gap: var(--grid-gap);
   padding: 10px;
-  min-height: var(--grid-cell-size);
   background: var(--secondary-color);
+  border-radius: 4px;
+  grid-template-rows: repeat(3, var(--grid-cell-size));
+  margin: 0 10px;
+}
+
+/* Single player inventory */
+#player1-inventory {
+  grid-template-columns: repeat(2, var(--grid-cell-size));
+}
+
+/* Two player inventories */
+body[data-players="2"] #player1-inventory,
+body[data-players="2"] #player2-inventory {
+  grid-template-columns: var(--grid-cell-size);
+}
+
+.inventory .grid-cell {
+  background: rgba(0,0,0,0.2);
+  border: 2px solid var(--border-color);
   border-radius: 4px;
 }

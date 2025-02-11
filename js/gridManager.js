@@ -5,22 +5,25 @@ export class GridManager {
   }
 
   initializeGrids() {
+    const columns = this.playerCount === 1 ? 12 : 6;
+    
     this.grids = {
-      player1: this.createGrid('player1-grid'),
-      opponent: this.createGrid('opponent-grid')
+      player1: this.createGrid('player1-grid', columns),
+      opponent: this.createGrid('opponent-grid', 12)
     };
 
     if (this.playerCount === 2) {
-      this.grids.player2 = this.createGrid('player2-grid');
+      this.grids.player2 = this.createGrid('player2-grid', columns);
     }
   }
 
-  createGrid(id) {
+  createGrid(id, columns) {
     const grid = document.getElementById(id);
     grid.innerHTML = '';
+    grid.style.gridTemplateColumns = `repeat(${columns}, var(--grid-cell-size))`;
     
     for (let row = 0; row < 3; row++) {
-      for (let col = 0; col < 12; col++) {
+      for (let col = 0; col < columns; col++) {
         const cell = document.createElement('div');
         cell.className = 'grid-cell';
         cell.dataset.row = row;

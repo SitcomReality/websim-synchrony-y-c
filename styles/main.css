@@ -45,9 +45,30 @@ body {
 #stats {
   display: flex;
   justify-content: space-between;
-  padding: 10px;
+  align-items: center;
+  padding: 20px;
   background: var(--secondary-color);
   border-radius: 4px;
+}
+
+#level-display {
+  text-align: center;
+  font-size: 1.2em;
+}
+
+.level {
+  margin-right: 20px;
+}
+
+.tachyons {
+  background: rgba(0,0,0,0.2);
+  padding: 10px;
+  border-radius: 4px;
+}
+
+#game-area {
+  display: flex;
+  align-items: flex-start;
 }
 
 #controls {

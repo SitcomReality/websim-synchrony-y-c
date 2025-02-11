@@ -13,9 +13,12 @@ let dragDropManager;
 window.startGame = (playerCount) => {
   document.getElementById('start-screen').style.display = 'none';
   document.getElementById('game-screen').style.display = 'block';
+  document.body.dataset.players = playerCount;
   
   if (playerCount === 2) {
     document.getElementById('player2-section').style.display = 'block';
+    document.getElementById('player2-inventory').style.display = 'grid';
+    document.getElementById('player2-tachyons').style.display = 'block';
     document.getElementById('end-phase').textContent = 'End Turn';
   }
 
@@ -51,7 +54,6 @@ function startCollisionPhase() {
   document.getElementById('shop').style.display = 'none';
   document.getElementById('opponent-grid').style.display = 'grid';
   
-  // TODO: Implement combat resolution
   setTimeout(() => {
     endCollisionPhase();
   }, 2000);
@@ -69,6 +71,6 @@ function endCollisionPhase() {
 function updateDisplay() {
   document.getElementById('level').textContent = gameState.level;
   document.getElementById('tier').textContent = gameState.tier;
-  document.getElementById('current-tachyons').textContent = gameState.currentTachyons;
-  document.getElementById('max-tachyons').textContent = gameState.maxTachyons;
+  document.getElementById(`player${gameState.currentPlayer}-current-tachyons`).textContent = gameState.currentTachyons;
+  document.getElementById(`player${gameState.currentPlayer}-max-tachyons`).textContent = gameState.maxTachyons;
 }
