@@ -89,14 +89,17 @@ function switchActivePlayer() {
 }
 
 function startCollisionPhase() {
+  console.log('Starting collision phase');
   gameState.phase = 'collision';
   document.getElementById('shop').style.display = 'none';
   document.getElementById('opponent-grid').style.display = 'grid';
 
-  // Clear opponent grid
-  gridManager.grids.opponent.innerHTML = '';
+  // Create fresh opponent grid with cells
+  console.log('Creating opponent grid');
+  gridManager.createGrid('opponent-grid', 12);
 
-  // Load opponent tiles
+  console.log('Loading opponent');
+  opponentManager.gridManager = gridManager; // Give opponent manager access to grid manager
   opponentManager.loadOpponent(gameState.level);
   
   // Hide preparation controls, show combat controls
