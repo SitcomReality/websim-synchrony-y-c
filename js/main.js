@@ -38,8 +38,8 @@ function initGame(playerCount) {
   gridManager = new GridManager(playerCount);
   shopManager = new ShopManager(tileManager, gameState);
   dragDropManager = new DragDropManager(gridManager, shopManager, gameState);
-  opponentManager = new OpponentManager(tileManager, gameState);
-  combatManager = new CombatManager(gridManager, gameState, tileManager, opponentManager);
+  opponentManager = new OpponentManager(tileManager, gameState, gridManager);
+  combatManager = new CombatManager(gridManager, gameState, tileManager, opponentManager, endCollisionPhase); 
 
   setupEventListeners();
   updateDisplay();
