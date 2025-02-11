@@ -146,12 +146,19 @@ export class CombatManager {
   async nextCombatTurn() {
     if (this.isProcessing) return;
 
+    // Check win/loss/draw conditions before continuing combat
+    const battleState = this.checkBattleState();
+    if (battleState !== 'ongoing') {
+      this.handleBattleEnd(battleState);
+      return;
+    }
+
     if (this.attackQueue.length === 0) {
-      // Rebuild to ensure no on death etc
       this.buildAttackQueue();
       if (this.attackQueue.length === 0) {
-        // If no attackers remain after rebuilding queue, end phase
-        window.endCollisionPhase();
+        // Check again after rebuilding queue
+        const finalState = this.checkBattleState();
+        this.handleBattleEnd(finalState);
         return;
       }
     }
@@ -245,5 +252,105 @@ export class CombatManager {
         setTimeout(() => tile.remove(), 500);
       }
     });
+  }
+
+  checkBattleState() {
+    const playerTiles = this.getTeamTiles('player');
+    const opponentTiles = this.getTeamTiles('opponent');
+
+    const playerHasAttackers = playerTiles.some(tile => 
+      parseInt(tile.querySelector('.attack').textContent.split(':')[1]) > 0
+    );
+    const opponentHasAttackers = opponentTiles.some(tile => 
+      parseInt(tile.querySelector('.attack').textContent.split(':')[1]) > 0
+    );
+
+    // No tiles or no attackers on either side = draw
+    if ((!playerTiles.length && !opponentTiles.length) || 
+        (!playerHasAttackers && !opponentHasAttackers)) {
+      return 'draw';
+    }
+
+    // Player has no tiles but opponent has attackers = game over
+    if (!playerTiles.length && opponentHasAttackers) {
+      return 'defeat';
+    }
+
+    // Opponent has no tiles but player has attackers = victory
+    if (!opponentTiles.length && playerHasAttackers) {
+      return 'victory';
+    }
+
+    // Stalemate (no attackers) = draw
+    if (!playerHasAttackers && !opponentHasAttackers) {
+      return 'draw';
+    }
+
+    return 'ongoing';
+  }
+
+  getTeamTiles(team) {
+    const grids = team === 'player' ? 
+      [this.gridManager.grids.player1, this.gameState.playerCount === 2 ? this.gridManager.grids.player2 : null].filter(Boolean) :
+      [this.gridManager.grids.opponent];
+    
+    return grids.flatMap(grid => 
+      Array.from(grid.querySelectorAll('.tile'))
+        .filter(tile => document.body.contains(tile))
+    );
+  }
+
+  handleBattleEnd(battleState) {
+    // Remove any existing battle end screen
+    const existingScreen = document.getElementById('battle-end-screen');
+    if (existingScreen) existingScreen.remove();
+
+    const screen = document.createElement('div');
+    screen.id = 'battle-end-screen';
+    
+    const message = document.createElement('h2');
+    const button = document.createElement('button');
+    
+    switch (battleState) {
+      case 'victory':
+        message.textContent = "You Defeated The Encroaching World";
+        button.textContent = "Proceed to Next Level";
+        button.onclick = () => {
+          screen.remove();
+          window.endCollisionPhase();
+        };
+        break;
+      
+      case 'defeat':
+        message.textContent = "Your Timeline Was Erased And Your World No Longer Exists";
+        button.textContent = "Return to Start";
+        button.onclick = () => {
+          screen.remove();
+          this.returnToStartScreen();
+        };
+        break;
+      
+      case 'draw':
+        message.textContent = "Your World Has Merged With Another";
+        button.textContent = "Proceed to Next Level";
+        button.onclick = () => {
+          screen.remove();
+          window.endCollisionPhase();
+        };
+        break;
+    }
+    
+    screen.appendChild(message);
+    screen.appendChild(button);
+    document.body.appendChild(screen);
+  }
+
+  returnToStartScreen() {
+    document.getElementById('game-screen').style.display = 'none';
+    document.getElementById('start-screen').style.display = 'block';
+    // Reset any game state if needed
+    document.body.dataset.phase = 'preparation';
+    document.body.dataset.players = '1';
+    document.body.className = '';
   }
 }

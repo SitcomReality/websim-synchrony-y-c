@@ -140,3 +140,38 @@ body[data-players="1"] #end-phase {
   background: var(--accent-color);
   display: none;
 }
+
+#battle-end-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+#battle-end-screen h2 {
+  color: var(--text-color);
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 2em;
+}
+
+#battle-end-screen button {
+  font-size: 1.2em;
+  padding: 15px 30px;
+  background: var(--accent-color);
+  border: none;
+  color: white;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+#battle-end-screen button:hover {
+  filter: brightness(1.2);
+}
