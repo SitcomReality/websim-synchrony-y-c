@@ -1,6 +1,9 @@
 <html>
 <head>
   <title>Synchrony Y-C</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles/main.css">
   <link rel="stylesheet" href="styles/grid.css">
   <link rel="stylesheet" href="styles/tile.css">
@@ -17,14 +20,14 @@
   <div id="game-screen" style="display:none">
     <div id="stats">
       <div id="player1-tachyons" class="tachyons">
-        Tachyons: <span id="player1-current-tachyons">3</span>/<span id="player1-max-tachyons">3</span>
+        <span class="tachyon-symbol">⚡</span> <span id="player1-current-tachyons">3</span>/<span id="player1-max-tachyons">3</span>
       </div>
       <div id="level-display">
         <span class="level">Level <span id="level">1</span></span>
         <span class="tier">Tier <span id="tier">1</span></span>
       </div>
       <div id="player2-tachyons" class="tachyons" style="display:none">
-        Tachyons: <span id="player2-current-tachyons">3</span>/<span id="player2-max-tachyons">3</span>
+        <span class="tachyon-symbol">⚡</span> <span id="player2-current-tachyons">3</span>/<span id="player2-max-tachyons">3</span>
       </div>
     </div>
 
@@ -37,22 +40,25 @@
         <div id="player2-grid" class="grid"></div>
       </div>
       <div id="player2-inventory" class="inventory" style="display:none"></div>
-      <div id="inventory-placeholder"></div>
+      <div id="player1-inventory-right" class="inventory"></div>
+    </div>
+    <div id="controls-top">
+      <button id="pass-to-player1" class="player-control-btn" style="display:none">Pass Control to Player 1</button>
+      
+      <button id="pass-to-player2" class="player-control-btn" style="display:none">Pass Control to Player 2</button>
     </div>
 
-
-
     <div id="bottom-section">
-      <div id="shop">
-        <div id="shop-tiles"></div>
+      <div id="shop" class="shop">
         <button id="refresh-shop">Refresh Shop (1 Tachyon)</button>
+        <div id="shop-tiles"></div>
       </div>
       <div id="opponent-grid" class="grid" style="display:none"></div>
     </div>
 
-    <div id="controls">
-      <button id="end-phase">End Preparation</button>
-      <button id="end-turn" style="display:none">End Turn</button>
+    <div id="controls-bottom">
+      <button id="end-phase">End Preparation Phase</button>
+      <button id="advance-combat" style="display:none">Advance Combat</button>
     </div>
   </div>
 
