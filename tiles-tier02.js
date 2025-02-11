@@ -1,5 +1,6 @@
 export const tier2Tiles = [
   {
+    id: 20001,
     name: "Reality Shard",
     force: "Matter",
     state: "Chaotic",
@@ -9,6 +10,7 @@ export const tier2Tiles = [
     tier: 2
   },
   {
+    id: 20002,
     name: "Paradox Beam",
     force: "Energy",
     state: "Stable",
@@ -18,6 +20,7 @@ export const tier2Tiles = [
     tier: 2
   },
   {
+    id: 20003,
     name: "Dimensional Rift",
     force: "Aether",
     state: "Chaotic",

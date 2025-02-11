@@ -1,5 +1,6 @@
 export const tier1Tiles = [
   {
+    id: 10001,
     name: "Timeline Anchor",
     force: "Matter",
     state: "Stable",
@@ -9,6 +10,7 @@ export const tier1Tiles = [
     tier: 1
   },
   {
+    id: 10002,
     name: "Quantum Echo",
     force: "Aether",
     state: "Chaotic",
@@ -18,6 +20,7 @@ export const tier1Tiles = [
     tier: 1
   },
   {
+    id: 10003,
     name: "Temporal Spark",
     force: "Energy",
     state: "Stable",

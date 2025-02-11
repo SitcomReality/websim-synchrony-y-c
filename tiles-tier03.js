@@ -1,5 +1,6 @@
 export const tier3Tiles = [
   {
+    id: 30001,
     name: "Convergence Point",
     force: "Matter", 
     state: "Stable",
@@ -9,6 +10,7 @@ export const tier3Tiles = [
     tier: 3
   },
   {
+    id: 30002,
     name: "Timeline Storm",
     force: "Energy",
     state: "Chaotic",
@@ -18,6 +20,7 @@ export const tier3Tiles = [
     tier: 3
   },
   {
+    id: 30003,
     name: "Void Bridge",
     force: "Aether",
     state: "Stable",

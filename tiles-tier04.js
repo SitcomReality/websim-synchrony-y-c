@@ -1,5 +1,6 @@
 export const tier4Tiles = [
   {
+    id: 40001,
     name: "World Anchor",
     force: 'Matter',
     state: 'Chaotic',
@@ -9,6 +10,7 @@ export const tier4Tiles = [
     tier: 4
   },
   {
+    id: 40002,
     name: "Reality Collapse",
     force: 'Energy',
     state: 'Stable',
@@ -18,6 +20,7 @@ export const tier4Tiles = [
     tier: 4
   },
   {
+    id: 40003,
     name: "Nexus Point",
     force: 'Aether',
     state: 'Chaotic',
