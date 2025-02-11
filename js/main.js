@@ -4,6 +4,7 @@ import { GridManager } from './gridManager.js';
 import { ShopManager } from './shopManager.js';
 import { DragDropManager } from './dragDrop.js';
 import { OpponentManager } from './opponentManager.js';
+import { CombatResolver } from './combatResolver.js';
 
 let gameState;
 let tileManager;
@@ -94,12 +95,13 @@ function startCollisionPhase() {
   document.getElementById('shop').style.display = 'none';
   document.getElementById('opponent-grid').style.display = 'grid';
 
-  // Create fresh opponent grid with cells
-  console.log('Creating opponent grid');
-  gridManager.createGrid('opponent-grid', 12);
+  // Initialize combat resolver
+  const combatResolver = new CombatResolver(gridManager, gameState);
+  combatResolver.initializeCombat();
+  window.combatResolver = combatResolver; // Expose for debugging
 
-  console.log('Loading opponent');
-  opponentManager.gridManager = gridManager; // Give opponent manager access to grid manager
+  // Create fresh opponent grid with cells
+  gridManager.createGrid('opponent-grid', 12);
   opponentManager.loadOpponent(gameState.level);
   
   // Hide preparation controls, show combat controls
