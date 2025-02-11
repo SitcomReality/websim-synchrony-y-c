@@ -68,7 +68,9 @@ body {
 
 #game-area {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
 }
 
 #controls {
@@ -92,4 +94,35 @@ button:hover {
 button:disabled {
   background: #666;
   cursor: not-allowed;
+}
+
+.player-section {
+  opacity: 0.5;
+  transition: opacity 0.3s ease;
+}
+
+.player-section.active {
+  opacity: 1;
+}
+
+#inventory-placeholder {
+  width: calc(var(--grid-cell-size) + 20px);
+  display: none;
+}
+
+body[data-players="1"] #inventory-placeholder {
+  display: block;
+}
+
+#end-phase, #end-turn {
+  display: none;
+}
+
+body[data-players="1"] #end-phase {
+  display: inline-block;
+}
+
+.current-player-1 #end-turn,
+.current-player-2 #end-phase {
+  display: inline-block;
 }

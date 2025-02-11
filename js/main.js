@@ -19,7 +19,7 @@ window.startGame = (playerCount) => {
     document.getElementById('player2-section').style.display = 'block';
     document.getElementById('player2-inventory').style.display = 'grid';
     document.getElementById('player2-tachyons').style.display = 'block';
-    document.getElementById('end-phase').textContent = 'End Turn';
+    document.body.classList.add('current-player-1');
   }
 
   initGame(playerCount);
@@ -43,16 +43,37 @@ function setupEventListeners() {
     }
   });
 
+  document.getElementById('end-turn').addEventListener('click', () => {
+    if (gameState.playerCount === 2) {
+      switchActivePlayer();
+    }
+  });
+
   document.getElementById('refresh-shop').addEventListener('click', () => {
     shopManager.refreshShop();
     updateDisplay();
   });
 }
 
+function switchActivePlayer() {
+  gameState.switchPlayer();
+  document.body.classList.toggle('current-player-1');
+  document.body.classList.toggle('current-player-2');
+  
+  document.querySelector('.player-section.active').classList.remove('active');
+  document.getElementById(`player${gameState.currentPlayer}-section`).classList.add('active');
+  
+  updateDisplay();
+}
+
 function startCollisionPhase() {
   gameState.phase = 'collision';
   document.getElementById('shop').style.display = 'none';
   document.getElementById('opponent-grid').style.display = 'grid';
+  
+  // Hide controls during collision
+  document.getElementById('end-phase').style.display = 'none';
+  document.getElementById('end-turn').style.display = 'none';
   
   setTimeout(() => {
     endCollisionPhase();
@@ -64,6 +85,19 @@ function endCollisionPhase() {
   gameState.phase = 'preparation';
   document.getElementById('shop').style.display = 'block';
   document.getElementById('opponent-grid').style.display = 'none';
+  
+  // Restore appropriate control button
+  if (gameState.playerCount === 1) {
+    document.getElementById('end-phase').style.display = 'inline-block';
+  } else {
+    document.body.classList.remove('current-player-2');
+    document.body.classList.add('current-player-1');
+    document.getElementById('end-turn').style.display = 'inline-block';
+    
+    document.querySelector('.player-section.active').classList.remove('active');
+    document.getElementById('player1-section').classList.add('active');
+  }
+  
   shopManager.refreshShop();
   updateDisplay();
 }

@@ -30,13 +30,14 @@
 
     <div id="game-area">
       <div id="player1-inventory" class="inventory"></div>
-      <div id="player1-section">
+      <div id="player1-section" class="player-section active">
         <div id="player1-grid" class="grid"></div>
       </div>
-      <div id="player2-section" style="display:none">
+      <div id="player2-section" class="player-section" style="display:none">
         <div id="player2-grid" class="grid"></div>
       </div>
       <div id="player2-inventory" class="inventory" style="display:none"></div>
+      <div id="inventory-placeholder"></div>
     </div>
 
 
@@ -51,6 +52,7 @@
 
     <div id="controls">
       <button id="end-phase">End Preparation</button>
+      <button id="end-turn" style="display:none">End Turn</button>
     </div>
   </div>
 
