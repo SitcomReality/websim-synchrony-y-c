@@ -131,3 +131,10 @@ body[data-players="1"] #end-phase {
 .current-player-2 #end-phase {
   display: inline-block;
 }
+
+#bottom-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
