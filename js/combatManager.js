@@ -110,10 +110,14 @@ export class CombatManager {
 
   addTilesToQueue(grid, team) {
     grid.querySelectorAll(".tile").forEach((tile) => {
-      this.attackQueue.push({
-        tile,
-        team,
-      });
+      // Only add tiles with attack > 0 to the queue
+      const attack = parseInt(tile.querySelector('.attack').textContent.split(':')[1], 10);
+      if (attack > 0) {
+        this.attackQueue.push({
+          tile,
+          team,
+        });
+      }
     });
   }
 
@@ -124,7 +128,8 @@ export class CombatManager {
       // Rebuild to ensure no on death etc
       this.buildAttackQueue();
       if (this.attackQueue.length === 0) {
-        endCollisionPhase();
+        // If no attackers remain after rebuilding queue, end phase
+        window.endCollisionPhase();
         return;
       }
     }
@@ -157,6 +162,17 @@ export class CombatManager {
 
   async performAttack(attacker, target) {
     this.isProcessing = true;
+
+    // Get current stats
+    const attackerAttack = parseInt(attacker.querySelector('.attack').textContent.split(':')[1], 10);
+    const attackerHealth = parseInt(attacker.querySelector('.health').textContent.split(':')[1], 10);
+    const targetAttack = parseInt(target.querySelector('.attack').textContent.split(':')[1], 10);
+    const targetHealth = parseInt(target.querySelector('.health').textContent.split(':')[1], 10);
+
+    // Calculate new health values
+    const newAttackerHealth = attackerHealth - (targetAttack || 0); // Use 0 if target has no attack
+    const newTargetHealth = targetHealth - attackerAttack;
+
     const attackerRect = attacker.getBoundingClientRect();
     const targetRect = target.getBoundingClientRect();
 
@@ -166,51 +182,52 @@ export class CombatManager {
     const targetCenterX = targetRect.left + targetRect.width / 2;
     const targetCenterY = targetRect.top + targetRect.height / 2;
 
-    // Get the original position of the attacker.
-    const originalPosition = {
-      left: attacker.style.left,
-      top: attacker.style.top,
-    };
-
-    // Calculate transform needed for the "attack" animation.
+    // Calculate transform needed for the "attack" animation
     const deltaX = targetCenterX - attackerCenterX;
     const deltaY = targetCenterY - attackerCenterY;
 
-    // Set the transform using a CSS variable, instead of direct transform.
+    // Set the transform using CSS variables
     attacker.style.setProperty("--attack-translate-x", `${deltaX}px`);
     attacker.style.setProperty("--attack-translate-y", `${deltaY}px`);
     attacker.classList.add("attacking");
 
-    // Create a promise that resolves when the attack has finished animating.
+    // Create a promise that resolves when the attack animation ends
     await new Promise((resolve) => {
       attacker.addEventListener("animationend", () => {
+        // Clean up animation classes and properties
         attacker.classList.remove("attacking");
         attacker.style.removeProperty("--attack-translate-x");
         attacker.style.removeProperty("--attack-translate-y");
 
-        // Restore original position
-        attacker.style.left = originalPosition.left;
-        attacker.style.top = originalPosition.top;
+        // Update health displays
+        this.updateTileHealth(attacker, newAttackerHealth);
+        this.updateTileHealth(target, newTargetHealth);
 
-        // Reduce target's health
-        let currentHealth = parseInt(target.dataset.health, 10);
-        let attackerDamage = parseInt(attacker.dataset.attack, 10);
-        target.dataset.health = currentHealth - attackerDamage;
-
-        // Update health display on the target tile.
-        const healthSpan = target.querySelector(".health");
-        if (healthSpan) {
-          healthSpan.textContent = `H:${target.dataset.health}`;
-        }
-
-        // Check if target died
-        if (target.dataset.health <= 0) {
-          target.remove();
-        }
+        // Clean up any dead tiles
+        this.cleanupDeadTiles([attacker, target]);
 
         this.isProcessing = false;
         resolve();
-      });
+      }, { once: true }); // Use once: true to auto-remove the event listener
+    });
+  }
+
+  updateTileHealth(tile, newHealth) {
+    const healthSpan = tile.querySelector(".health");
+    if (healthSpan) {
+      healthSpan.textContent = `H:${newHealth}`;
+    }
+  }
+
+  cleanupDeadTiles(tiles) {
+    tiles.forEach(tile => {
+      const health = parseInt(tile.querySelector('.health').textContent.split(':')[1], 10);
+      if (health < 1) {
+        // Add a fade-out animation before removal
+        tile.style.transition = 'opacity 0.5s';
+        tile.style.opacity = '0';
+        setTimeout(() => tile.remove(), 500);
+      }
     });
   }
 }
