@@ -60,8 +60,18 @@ function switchActivePlayer() {
   document.body.classList.toggle('current-player-1');
   document.body.classList.toggle('current-player-2');
   
+  // Update active section highlighting
   document.querySelector('.player-section.active').classList.remove('active');
   document.getElementById(`player${gameState.currentPlayer}-section`).classList.add('active');
+  
+  // Toggle end buttons visibility based on current player
+  if (gameState.currentPlayer === 1) {
+    document.getElementById('end-turn').style.display = 'inline-block';
+    document.getElementById('end-phase').style.display = 'none';
+  } else {
+    document.getElementById('end-turn').style.display = 'none';
+    document.getElementById('end-phase').style.display = 'inline-block';
+  }
   
   updateDisplay();
 }
