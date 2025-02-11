@@ -3,12 +3,14 @@ import { TileManager } from './tileManager.js';
 import { GridManager } from './gridManager.js';
 import { ShopManager } from './shopManager.js';
 import { DragDropManager } from './dragDrop.js';
+import { OpponentManager } from './opponentManager.js';
 
 let gameState;
 let tileManager;
 let gridManager;
 let shopManager;
 let dragDropManager;
+let opponentManager;
 
 window.startGame = (playerCount) => {
   document.getElementById('start-screen').style.display = 'none';
@@ -33,6 +35,7 @@ function initGame(playerCount) {
   gridManager = new GridManager(playerCount);
   shopManager = new ShopManager(tileManager, gameState);
   dragDropManager = new DragDropManager(gridManager, shopManager, gameState);
+  opponentManager = new OpponentManager(tileManager, gameState);
 
   setupEventListeners();
   updateDisplay();
@@ -82,6 +85,12 @@ function startCollisionPhase() {
   gameState.phase = 'collision';
   document.getElementById('shop').style.display = 'none';
   document.getElementById('opponent-grid').style.display = 'grid';
+
+  // Clear opponent grid
+  gridManager.grids.opponent.innerHTML = '';
+
+  // Load opponent tiles
+  opponentManager.loadOpponent(gameState.level);
   
   // Hide controls during collision
   document.getElementById('end-phase').style.display = 'none';
