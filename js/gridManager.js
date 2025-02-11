@@ -38,4 +38,12 @@ export class GridManager {
   isValidPlacement(cell) {
     return !cell.hasChildNodes();
   }
+
+  getCell(gridId, row, col) {
+    const grid = document.getElementById(gridId);
+    if(grid) {
+      return grid.querySelector(`.grid-cell[data-row="${row}"][data-col="${col}"]`);
+    }
+    return null;
+  }
 }

@@ -47,40 +47,47 @@ export class OpponentManager {
       console.error('Opponent grid element not found!');
       return;
     }
-    
+
+    // Clear the grid before populating
+    opponentGrid.innerHTML = '';
+
     console.log('Current opponent grid HTML:', opponentGrid.innerHTML);
 
     // Ensure grid has cells
     if (!opponentGrid.querySelector('.grid-cell')) {
       console.log('No grid cells found, initializing grid...');
-      this.gridManager.createGrid('opponent-grid', 12);
+      this.gridManager.createGrid('opponent-grid', 12); // This line seems redundant, but it can catch edge cases.
     }
 
     opponent.layout.forEach((tileId, index) => {
       if (tileId !== null) {
         const row = Math.floor(index / 12);
         const col = index % 12;
-        console.log(`Looking for cell at row ${row}, col ${col} for tile ${tileId}`);
-        
+
+        // Get cell *after* clearing grid
         const cell = opponentGrid.querySelector(`.grid-cell[data-row="${row}"][data-col="${col}"]`);
 
         if (cell) {
-          console.log('Found cell:', cell);
-          const tileTemplate = this.tileManager.allTiles.find(t => t.id === tileId);
-          if (tileTemplate) {
-            console.log('Creating tile from template:', tileTemplate);
-            // Clone tile template and apply difficulty buff
-            let modifiedTile = { ...tileTemplate };
-            if (difficulty > 0) {
-              modifiedTile.attack += difficulty;
-              modifiedTile.health += difficulty;
-            }
+            const tileTemplate = this.tileManager.allTiles.find(t => t.id === tileId);
+            if(tileTemplate) {
+                // Clone and modify tile
+                let modifiedTile = { ...tileTemplate };
+                if(difficulty > 0) {
+                    modifiedTile.attack += difficulty;
+                    modifiedTile.health += difficulty;
+                }
 
-            const tile = this.tileManager.createTile(modifiedTile);
-            cell.appendChild(tile.createElement());
-          } else {
-            console.error(`No tile template found for id ${tileId}`);
-          }
+                const tile = this.tileManager.createTile(modifiedTile);
+                const tileElement = tile.createElement();
+
+                // Set health and attack data attributes
+                tileElement.dataset.attack = modifiedTile.attack;
+                tileElement.dataset.health = modifiedTile.health;
+
+                cell.appendChild(tileElement);
+            } else {
+              console.error(`No tile template found for id ${tileId}`);
+            }
         } else {
           console.error(`No cell found at row ${row}, col ${col}`);
         }

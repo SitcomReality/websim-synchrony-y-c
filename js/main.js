@@ -4,7 +4,7 @@ import { GridManager } from './gridManager.js';
 import { ShopManager } from './shopManager.js';
 import { DragDropManager } from './dragDrop.js';
 import { OpponentManager } from './opponentManager.js';
-import { CombatResolver } from './combatResolver.js';
+import { CombatManager } from './combatManager.js';
 
 let gameState;
 let tileManager;
@@ -12,6 +12,7 @@ let gridManager;
 let shopManager;
 let dragDropManager;
 let opponentManager;
+let combatManager;
 
 window.startGame = (playerCount) => {
   document.getElementById('start-screen').style.display = 'none';
@@ -38,6 +39,7 @@ function initGame(playerCount) {
   shopManager = new ShopManager(tileManager, gameState);
   dragDropManager = new DragDropManager(gridManager, shopManager, gameState);
   opponentManager = new OpponentManager(tileManager, gameState);
+  combatManager = new CombatManager(gridManager, gameState, tileManager, opponentManager);
 
   setupEventListeners();
   updateDisplay();
@@ -58,7 +60,7 @@ function setupEventListeners() {
 
   document.getElementById('advance-combat').addEventListener('click', () => {
     if (gameState.phase === 'collision') {
-      endCollisionPhase();
+      combatManager.nextCombatTurn();
     }
   });
 
@@ -95,19 +97,19 @@ function startCollisionPhase() {
   document.getElementById('shop').style.display = 'none';
   document.getElementById('opponent-grid').style.display = 'grid';
 
-  // Initialize combat resolver
-  const combatResolver = new CombatResolver(gridManager, gameState);
-  combatResolver.initializeCombat();
-  window.combatResolver = combatResolver; // Expose for debugging
-
   // Create fresh opponent grid with cells
+  console.log('Creating opponent grid');
   gridManager.createGrid('opponent-grid', 12);
+
+  console.log('Loading opponent');
+  opponentManager.gridManager = gridManager; // Give opponent manager access to grid manager
   opponentManager.loadOpponent(gameState.level);
   
   // Hide preparation controls, show combat controls
   document.getElementById('end-phase').style.display = 'none';
   document.getElementById('end-turn').style.display = 'none';
   document.getElementById('advance-combat').style.display = 'inline-block';
+  combatManager.startCollisionPhase();
 }
 
 function endCollisionPhase() {

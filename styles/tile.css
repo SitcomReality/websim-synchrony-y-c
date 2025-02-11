@@ -52,6 +52,22 @@
   z-index: 11;
 }
 
+.tile.attacking {
+  animation: attack-animation 0.5s;
+}
+
+@keyframes attack-animation {
+  0% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(var(--attack-translate-x), var(--attack-translate-y));
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
 .tile .name {
   font-size: 0.8em;
   text-align: center;
