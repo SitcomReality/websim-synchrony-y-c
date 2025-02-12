@@ -101,10 +101,17 @@ export class DragDropManager {
       const sourcePlayer = this.getOwningPlayer(sourceParent);
       const targetPlayer = this.getOwningPlayer(target);
 
-      // Rules for dragging FROM shop TO grid
-      if (sourceType === 'shop' && targetType === 'grid') {
-        // Can only place on own grid
-        if (targetPlayer !== this.gameState.currentPlayer) return false;
+      if (sourceType === 'shop') {
+        // Can drop shop tiles into:
+        // - Your own grid (if it's your turn)
+        // - Your own inventory
+        // - Your teammate's inventory
+        if (targetType === 'grid') {
+          // Only allow dropping onto your own grid during your turn
+          return targetPlayer === this.gameState.currentPlayer;
+        }
+        // Allow dropping into either player's inventory
+        return targetType === 'inventory';
       }
 
       // Rules for dragging FROM inventories
@@ -113,27 +120,24 @@ export class DragDropManager {
         if (sourcePlayer !== this.gameState.currentPlayer) return false;
       }
 
-      // Rules for dragging TO inventories
-      if (targetType === 'inventory') {
-        // Can drag to either player's inventory
-        return true;
-      }
-
       // Rules for dragging TO grids
       if (targetType === 'grid') {
         // Can only place on your own grid
         if (targetPlayer !== this.gameState.currentPlayer) return false;
+      }
+    } else {
+      // Single player mode - simpler rules
+      if (sourceType === 'shop') {
+        // Can drop shop tiles into inventory or grid
+        return targetType === 'inventory' || targetType === 'grid';
       }
     }
 
     // Always allow drops into any inventory
     if (targetType === 'inventory') return true;
 
-    // Allow drops from shop to grid (for current player only)
-    if (sourceType === 'shop' && targetType === 'grid') {
-      if (this.gameState.playerCount === 1) return true;
-      return this.getOwningPlayer(target) === this.gameState.currentPlayer;
-    }
+    // Allow drops from shop to grid
+    if (sourceType === 'shop' && targetType === 'grid') return true;
 
     // Allow drops from inventory to grid
     if (sourceType === 'inventory' && targetType === 'grid') return true;
