@@ -68,6 +68,11 @@ function setupEventListeners() {
     shopManager.refreshShop();
     updateDisplay();
   });
+
+  // Add new listener for tachyon updates
+  document.addEventListener('tachyonsUpdated', (e) => {
+    updateDisplay();
+  });
 }
 
 function switchActivePlayer() {

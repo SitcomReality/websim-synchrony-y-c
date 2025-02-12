@@ -61,11 +61,17 @@ export class DragDropManager {
         // Check if tile is from shop and deduct cost
         if (tile.closest('#shop-tiles')) {
           const cost = parseInt(tile.dataset.cost) || 1;
-          if (!this.gameState.spendTachyons(cost)) {
-            return;
+          if (this.gameState.spendTachyons(cost)) {
+            target.appendChild(tile);
+            // Dispatch custom event to trigger UI update
+            const updateEvent = new CustomEvent('tachyonsUpdated', {
+              detail: { player: this.gameState.currentPlayer }
+            });
+            document.dispatchEvent(updateEvent);
           }
+        } else {
+          target.appendChild(tile);
         }
-        target.appendChild(tile);
       }
     });
   }
