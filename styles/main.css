@@ -170,6 +170,10 @@ body[data-phase="collision"] #game-area::after {
 #controls {
   text-align: center;
   padding: 20px;
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
 }
 
 button {
@@ -181,9 +185,10 @@ button {
   cursor: pointer;
   transition: all 0.3s ease;
   box-shadow: 0 0 10px rgba(100, 100, 255, 0.3);
+  font-size: 1em;
 }
 
-button:hover {
+button:hover:not(:disabled) {
   transform: translateY(-2px);
   box-shadow: 0 0 20px rgba(100, 100, 255, 0.5);
 }
@@ -193,6 +198,66 @@ button:disabled {
   cursor: not-allowed;
   transform: none;
   box-shadow: none;
+  opacity: 0.5;
+}
+
+#end-phase {
+  font-size: 1.4em;
+  padding: 16px 32px;
+  background: linear-gradient(135deg, 
+    var(--accent-color) 0%,
+    #8a4aff 50%,
+    var(--accent-color) 100%
+  );
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+#end-phase:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 
+    0 0 30px rgba(100, 100, 255, 0.5),
+    0 0 60px rgba(138, 74, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+#end-phase::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.2) 0%,
+    transparent 60%
+  );
+  opacity: 0;
+  transform: scale(0.5);
+  transition: all 0.5s ease;
+}
+
+#end-phase:hover::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.player-control-btn {
+  background: linear-gradient(135deg,
+    rgba(100, 100, 255, 0.8) 0%,
+    rgba(138, 74, 255, 0.8) 100%
+  );
+  font-size: 1.1em;
+  padding: 14px 28px;
+}
+
+.player-control-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg,
+    rgba(120, 120, 255, 0.9) 0%,
+    rgba(158, 94, 255, 0.9) 100%
+  );
 }
 
 #battle-end-screen {

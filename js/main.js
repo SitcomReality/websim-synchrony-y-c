@@ -25,8 +25,13 @@ window.startGame = (playerCount) => {
     document.getElementById('player2-tachyons').style.display = 'block';
     document.body.classList.add('current-player-1');
     document.querySelector('#player1-section').classList.add('active');
-    document.getElementById('end-turn').style.display = 'inline-block';  
-    document.getElementById('end-phase').style.display = 'none';  
+    
+    // Show player control buttons
+    document.getElementById('pass-to-player1').style.display = 'inline-block';
+    document.getElementById('pass-to-player2').style.display = 'inline-block';
+    
+    // Initially disable Player 1's button since they start
+    document.getElementById('pass-to-player1').disabled = true;
   }
 
   initGame(playerCount);
@@ -52,9 +57,15 @@ function setupEventListeners() {
     }
   });
 
-  document.getElementById('end-turn').addEventListener('click', () => {
-    if (gameState.playerCount === 2) {
-      switchActivePlayer();
+  document.getElementById('pass-to-player1').addEventListener('click', () => {
+    if (gameState.playerCount === 2 && gameState.currentPlayer === 2) {
+      switchToPlayer(1);
+    }
+  });
+
+  document.getElementById('pass-to-player2').addEventListener('click', () => {
+    if (gameState.playerCount === 2 && gameState.currentPlayer === 1) {
+      switchToPlayer(2);
     }
   });
 
@@ -69,29 +80,23 @@ function setupEventListeners() {
     updateDisplay();
   });
 
-  // Add new listener for tachyon updates
   document.addEventListener('tachyonsUpdated', (e) => {
     updateDisplay();
   });
 }
 
-function switchActivePlayer() {
-  gameState.switchPlayer();
+function switchToPlayer(playerNumber) {
+  gameState.currentPlayer = playerNumber;
   document.body.classList.remove('current-player-1', 'current-player-2');
-  document.body.classList.add(`current-player-${gameState.currentPlayer}`);
+  document.body.classList.add(`current-player-${playerNumber}`);
   
   // Update active section highlighting
   document.querySelectorAll('.player-section').forEach(section => section.classList.remove('active'));
-  document.getElementById(`player${gameState.currentPlayer}-section`).classList.add('active');
+  document.getElementById(`player${playerNumber}-section`).classList.add('active');
   
-  // Toggle buttons based on current player
-  if (gameState.currentPlayer === 1) {
-    document.getElementById('end-turn').style.display = 'inline-block';
-    document.getElementById('end-phase').style.display = 'none';
-  } else {
-    document.getElementById('end-turn').style.display = 'none';
-    document.getElementById('end-phase').style.display = 'inline-block';
-  }
+  // Update button states
+  document.getElementById('pass-to-player1').disabled = (playerNumber === 1);
+  document.getElementById('pass-to-player2').disabled = (playerNumber === 2);
   
   updateDisplay();
 }
@@ -101,12 +106,14 @@ function startCollisionPhase() {
   document.body.dataset.phase = 'collision';
   document.getElementById('shop').style.display = 'none';
   document.getElementById('opponent-grid').style.display = 'grid';
+  document.getElementById('end-phase').style.display = 'none';
+  document.getElementById('pass-to-player1').style.display = 'none';
+  document.getElementById('pass-to-player2').style.display = 'none';
+  document.getElementById('advance-combat').style.display = 'inline-block';
+  
   gridManager.createGrid('opponent-grid', 12);
   opponentManager.gridManager = gridManager;
   opponentManager.loadOpponent(gameState.level);
-  document.getElementById('end-phase').style.display = 'none';
-  document.getElementById('end-turn').style.display = 'none';
-  document.getElementById('advance-combat').style.display = 'inline-block';
   
   // In 2 player mode, make both player sections active during collision
   if (gameState.playerCount === 2) {
@@ -123,17 +130,13 @@ function endCollisionPhase() {
   document.getElementById('shop').style.display = 'block';
   document.getElementById('opponent-grid').style.display = 'none';
   document.getElementById('advance-combat').style.display = 'none';
+  document.getElementById('end-phase').style.display = 'inline-block';
   
   // Reset to player 1's turn in 2 player mode
   if (gameState.playerCount === 2) {
-    gameState.currentPlayer = 1;
-    document.body.classList.remove('current-player-2');
-    document.body.classList.add('current-player-1');
-    document.querySelectorAll('.player-section').forEach(section => section.classList.remove('active'));
-    document.getElementById('player1-section').classList.add('active');
-    document.getElementById('end-turn').style.display = 'inline-block';
-  } else {
-    document.getElementById('end-phase').style.display = 'inline-block';
+    switchToPlayer(1);
+    document.getElementById('pass-to-player1').style.display = 'inline-block';
+    document.getElementById('pass-to-player2').style.display = 'inline-block';
   }
   
   shopManager.refreshShopForFree();
