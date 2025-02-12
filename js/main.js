@@ -136,7 +136,7 @@ function endCollisionPhase() {
     document.getElementById('end-phase').style.display = 'inline-block';
   }
   
-  shopManager.refreshShop();
+  shopManager.refreshShopForFree();
   updateDisplay();
 }
 
