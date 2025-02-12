@@ -127,6 +127,7 @@ body::before {
   gap: 20px;
   position: relative;
   z-index: 1;
+  min-height: 300px;
 }
 
 body[data-phase="preparation"] #game-area::after {
@@ -167,13 +168,27 @@ body[data-phase="collision"] #game-area::after {
   50% { opacity: 0.8; }
 }
 
-#controls {
+#controls-top {
   text-align: center;
   padding: 20px;
   display: flex;
   gap: 20px;
   justify-content: center;
   align-items: center;
+  margin-bottom: 20px;
+}
+
+#controls-bottom {
+  text-align: center;
+  padding: 20px;
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+}
+
+#controls {
+  display: none;
 }
 
 button {
@@ -330,4 +345,18 @@ button:disabled {
   align-items: center;
   justify-content: center;
   margin-top: 20px;
+}
+
+#inventory-placeholder {
+  width: calc(var(--grid-cell-size) * 0.8 * 2 + var(--grid-gap));
+  visibility: hidden;
+  display: none;
+}
+
+body[data-players="1"] #inventory-placeholder {
+  display: block;
+}
+
+body[data-players="1"] #game-area {
+  justify-content: space-between;
 }
