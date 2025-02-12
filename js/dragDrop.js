@@ -34,30 +34,41 @@ export class DragDropManager {
 
     document.addEventListener('dragover', (e) => {
       e.preventDefault();
-      const target = e.target.closest('.grid-cell, .inventory');
-      if (!target) return;
+      const cell = e.target.closest('.grid-cell');
+      if (!cell) return;
 
-      const isValidTarget = this.isValidDropTarget(target);
-      target.classList.add(isValidTarget ? 'valid-drop' : 'invalid-drop');
+      // Remove any existing highlight classes
+      cell.classList.remove('valid-drop', 'invalid-drop');
+
+      // Add appropriate highlight class based on validation
+      const isValidTarget = this.isValidDropTarget(cell);
+      const hasExistingTile = cell.querySelector('.tile');
+      
+      if (isValidTarget && !hasExistingTile) {
+        cell.classList.add('valid-drop');
+      } else {
+        cell.classList.add('invalid-drop');
+      }
     });
 
     document.addEventListener('dragleave', (e) => {
-      const target = e.target.closest('.grid-cell, .inventory');
-      if (target) {
-        target.classList.remove('valid-drop', 'invalid-drop');
+      const cell = e.target.closest('.grid-cell');
+      if (cell) {
+        cell.classList.remove('valid-drop', 'invalid-drop');
       }
     });
 
     document.addEventListener('drop', (e) => {
       e.preventDefault();
-      const target = e.target.closest('.grid-cell, .inventory');
+      const target = e.target.closest('.grid-cell');
       if (!target) return;
       
       target.classList.remove('valid-drop', 'invalid-drop');
       const tileId = e.dataTransfer.getData('text/plain');
       const tile = document.getElementById(tileId);
       
-      if (this.isValidDropTarget(target) && this.gridManager.isValidPlacement(target)) {
+      // Check for both valid target and no existing tile
+      if (this.isValidDropTarget(target) && !target.querySelector('.tile')) {
         // Check if tile is from shop and deduct cost
         if (tile.closest('#shop-tiles')) {
           const cost = parseInt(tile.dataset.cost) || 1;
@@ -79,6 +90,9 @@ export class DragDropManager {
   isValidDropTarget(target) {
     // Prevent drops during collision phase
     if (this.gameState.phase === 'collision') return false;
+
+    // Check if target already has a tile
+    if (target.querySelector('.tile')) return false;
 
     // Get source and target info
     const draggingTile = document.querySelector('.tile.dragging');
