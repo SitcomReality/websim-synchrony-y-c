@@ -5,10 +5,8 @@
   --rift-color: #ff6b6b;
   --text-color: #e0e0ff;
   --border-color: #4a4a8f;
-  
   --grid-cell-size: 100px;
   --grid-gap: 8px;
-  
   --hologram-teal: rgba(0, 255, 255, 0.15);
   --hologram-pink: rgba(255, 0, 255, 0.15);
 }
@@ -49,63 +47,16 @@ h1 {
   margin-top: -0.5rem;
 }
 
-.portal-btn {
+.dimensional-rift {
   position: relative;
-  background: linear-gradient(45deg, #2b2b6b, #4a4a8f);
-  border: 2px solid var(--accent-color);
-  padding: 1.5rem 3rem;
-  margin: 1rem;
-  font-size: 1.2rem;
-  transition: all 0.3s ease;
-}
-
-.portal-btn:hover {
-  transform: scale(1.1);
-  box-shadow: 0 0 40px var(--accent-color);
-}
-
-.portal-glow {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  background: radial-gradient(circle, var(--accent-color) 0%, transparent 70%);
-  opacity: 0.3;
-  animation: portal-glow 2s infinite;
-}
-
-@keyframes rift-pulse {
-  0% { opacity: 0.8; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.05); }
-  100% { opacity: 0.8; transform: scale(1); }
-}
-
-#dimensional-rift {
-  position: relative;
-  width: 120px;
+  width: 300px;
   height: 100%;
   margin: 0 2rem;
-}
-
-.rift-core {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, 
-    transparent 0%, 
-    var(--rift-color) 50%, 
-    transparent 100%);
-  opacity: 0.3;
-  animation: rift-glow 1.5s infinite;
-}
-
-.rift-aura {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  background: radial-gradient(circle at 50% 50%, 
-    var(--rift-color) 0%, 
-    transparent 70%);
-  opacity: 0.1;
+  background: 
+    radial-gradient(circle at 50% 50%, 
+      rgba(255,107,107,0.2) 0%,
+      transparent 70%);
+  animation: rift-glow 2s infinite;
 }
 
 @keyframes rift-glow {
@@ -114,11 +65,31 @@ h1 {
   100% { opacity: 0.3; }
 }
 
+.timeline-strand {
+  position: absolute;
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--accent-color) 50%,
+    transparent 100%
+  );
+  animation: strand-drift 20s linear infinite;
+}
+
+@keyframes strand-drift {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
 .reality-plane {
   position: relative;
   border-radius: 8px;
   overflow: hidden;
   box-shadow: 0 0 40px rgba(111, 66, 193, 0.3);
+  background: rgba(25, 25, 60, 0.3);
+  backdrop-filter: blur(5px);
 }
 
 .reality-plane::before {
@@ -144,9 +115,6 @@ h1 {
   filter: drop-shadow(0 0 10px var(--accent-color));
 }
 
-.world-border.bottom { bottom: -2px; }
-.world-border.top { top: -2px; }
-
 .tile {
   clip-path: polygon(5% 0, 95% 0, 100% 5%, 100% 95%, 95% 100%, 5% 100%, 0 95%, 0 5%);
   border: none;
@@ -158,37 +126,4 @@ h1 {
   transform: scale(1.1) rotateZ(3deg);
   z-index: 100;
   box-shadow: 0 0 40px var(--accent-color);
-}
-
-.quantum-bazaar {
-  background: rgba(25, 25, 60, 0.5);
-  border: 2px solid var(--accent-color);
-  border-radius: 8px;
-  backdrop-filter: blur(5px);
-}
-
-.emerald-pulse {
-  animation: emerald-pulse 2s infinite;
-}
-
-@keyframes emerald-pulse {
-  0% { box-shadow: 0 0 10px #2afc98; }
-  50% { box-shadow: 0 0 30px #2afc98; }
-  100% { box-shadow: 0 0 10px #2afc98; }
-}
-
-.particle-field {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background: 
-    radial-gradient(circle at 50% 50%, 
-      rgba(111, 66, 193, 0.1) 0%, 
-      transparent 100%);
-  animation: particle-drift 20s linear infinite;
-}
-
-@keyframes particle-drift {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
 }
