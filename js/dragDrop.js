@@ -101,10 +101,22 @@ export class DragDropManager {
       const sourcePlayer = this.getOwningPlayer(sourceParent);
       const targetPlayer = this.getOwningPlayer(target);
 
+      // Rules for dragging FROM shop TO grid
+      if (sourceType === 'shop' && targetType === 'grid') {
+        // Can only place on own grid
+        if (targetPlayer !== this.gameState.currentPlayer) return false;
+      }
+
       // Rules for dragging FROM inventories
       if (sourceType === 'inventory') {
         // Can only drag from your own inventory
         if (sourcePlayer !== this.gameState.currentPlayer) return false;
+      }
+
+      // Rules for dragging TO inventories
+      if (targetType === 'inventory') {
+        // Can drag to either player's inventory
+        return true;
       }
 
       // Rules for dragging TO grids
@@ -117,8 +129,11 @@ export class DragDropManager {
     // Always allow drops into any inventory
     if (targetType === 'inventory') return true;
 
-    // Allow drops from shop to grid
-    if (sourceType === 'shop' && targetType === 'grid') return true;
+    // Allow drops from shop to grid (for current player only)
+    if (sourceType === 'shop' && targetType === 'grid') {
+      if (this.gameState.playerCount === 1) return true;
+      return this.getOwningPlayer(target) === this.gameState.currentPlayer;
+    }
 
     // Allow drops from inventory to grid
     if (sourceType === 'inventory' && targetType === 'grid') return true;
