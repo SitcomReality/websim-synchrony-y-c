@@ -129,11 +129,13 @@ body[data-phase="collision"] .tile {
 
 .tile .cost {
   position: absolute;
-  bottom: 4px;
-  left: 50%;
-  transform: translateX(-50%);
+  bottom: -20px;
+  width: 100%;
+  text-align: center;
   font-size: 0.8em;
-  background: rgba(0,0,0,0.3);
-  padding: 2px 4px;
-  border-radius: 2px;
+  color: var(--text-color);
+}
+
+.tile .cost .tachyon-symbol {
+  margin-left: 2px;
 }

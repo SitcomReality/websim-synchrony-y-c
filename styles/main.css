@@ -64,6 +64,13 @@ body {
   background: rgba(0,0,0,0.2);
   padding: 10px;
   border-radius: 4px;
+  font-size: 1.2em;
+}
+
+.tachyon-symbol {
+  display: inline-block;
+  margin-right: 4px;
+  transform: scale(1.2);
 }
 
 #game-area {

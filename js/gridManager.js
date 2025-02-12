@@ -2,6 +2,7 @@ export class GridManager {
   constructor(playerCount) {
     this.playerCount = playerCount;
     this.initializeGrids();
+    this.initializeInventories();
   }
 
   initializeGrids() {
@@ -14,6 +15,28 @@ export class GridManager {
 
     if (this.playerCount === 2) {
       this.grids.player2 = this.createGrid('player2-grid', columns);
+    }
+  }
+
+  initializeInventories() {
+    const inventory1 = document.getElementById('player1-inventory');
+    const columns = this.playerCount === 1 ? 2 : 1;
+    this.createInventoryCells(inventory1, columns, 3);
+
+    if (this.playerCount === 2) {
+      const inventory2 = document.getElementById('player2-inventory');
+      this.createInventoryCells(inventory2, 1, 3);
+    }
+  }
+
+  createInventoryCells(inventory, columns, rows) {
+    inventory.style.gridTemplateColumns = `repeat(${columns}, var(--grid-cell-size))`;
+    inventory.innerHTML = '';
+    
+    for (let i = 0; i < columns * rows; i++) {
+      const cell = document.createElement('div');
+      cell.className = 'grid-cell';
+      inventory.appendChild(cell);
     }
   }
 

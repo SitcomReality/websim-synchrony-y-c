@@ -16,7 +16,7 @@
 /* Two player inventories */
 body[data-players="2"] #player1-inventory,
 body[data-players="2"] #player2-inventory {
-  grid-template-columns: repeat(2, var(--grid-cell-size));
+  grid-template-columns: var(--grid-cell-size);
 }
 
 .inventory .grid-cell {

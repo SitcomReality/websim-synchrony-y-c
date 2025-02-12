@@ -29,7 +29,7 @@ export class TileManager {
     tile.className = 'tile';
     tile.dataset.force = force;
     tile.dataset.state = state;
-    tile.dataset.cost = cost;
+    tile.dataset.cost = cost || 1; // Default cost is 1
     tile.setAttribute('draggable', 'true');
     
     tile.innerHTML = `
@@ -40,7 +40,7 @@ export class TileManager {
         <span class="attack">A:${attack}</span>
         <span class="health">H:${health}</span>
       </div>
-      <div class="cost">${cost}⚡</div>
+      <div class="cost">${cost || 1}<span class="tachyon-symbol">⚡</span></div>
     `;
 
     return tile;

@@ -8,22 +8,21 @@ export class DragDropManager {
 
   setupDragAndDrop() {
     document.addEventListener('dragstart', (e) => {
-      // Prevent dragging during collision phase
       if (this.gameState.phase === 'collision') {
         e.preventDefault();
         return;
       }
 
-      if (e.target.classList.contains('tile')) {
-        const cost = parseInt(e.target.dataset.cost);
-        // Only allow dragging from shop if player can afford it
-        if (e.target.closest('#shop-tiles') && !this.gameState.canSpendTachyons(cost)) {
+      const tile = e.target.closest('.tile');
+      if (tile) {
+        // Check if player can afford tile if dragging from shop
+        if (tile.closest('#shop-tiles') && !this.gameState.canAffordTile(tile)) {
           e.preventDefault();
           return;
         }
         
-        e.target.classList.add('dragging');
-        e.dataTransfer.setData('text/plain', e.target.id);
+        tile.classList.add('dragging');
+        e.dataTransfer.setData('text/plain', tile.id);
       }
     });
 
@@ -38,9 +37,7 @@ export class DragDropManager {
       const target = e.target.closest('.grid-cell, .inventory');
       if (!target) return;
 
-      // Check if this is a valid drop target based on game state
       const isValidTarget = this.isValidDropTarget(target);
-      
       target.classList.add(isValidTarget ? 'valid-drop' : 'invalid-drop');
     });
 
@@ -60,11 +57,13 @@ export class DragDropManager {
       const tileId = e.dataTransfer.getData('text/plain');
       const tile = document.getElementById(tileId);
       
-      if (tile && this.isValidDropTarget(target) && this.gridManager.isValidPlacement(target)) {
-        // Check if tile is coming from shop and deduct cost
+      if (this.isValidDropTarget(target) && this.gridManager.isValidPlacement(target)) {
+        // Check if tile is from shop and deduct cost
         if (tile.closest('#shop-tiles')) {
-          const cost = parseInt(tile.dataset.cost);
-          if (!this.gameState.spendTachyons(cost)) return;
+          const cost = parseInt(tile.dataset.cost) || 1;
+          if (!this.gameState.spendTachyons(cost)) {
+            return;
+          }
         }
         target.appendChild(tile);
       }
@@ -82,19 +81,6 @@ export class DragDropManager {
     const sourceParent = draggingTile.parentElement;
     const sourceType = this.getElementType(sourceParent);
     const targetType = this.getElementType(target);
-
-    // Allow drops from shop to inventory
-    if (sourceType === 'shop' && targetType === 'inventory') {
-      const targetPlayer = this.getOwningPlayer(target);
-      // Allow shop to inventory drops for any player
-      return true;
-    }
-
-    // Allow drops from shop to grid (current player only)
-    if (sourceType === 'shop' && targetType === 'grid') {
-      const targetPlayer = this.getOwningPlayer(target);
-      return targetPlayer === this.gameState.currentPlayer;
-    }
 
     // In 2 player mode, check player permissions
     if (this.gameState.playerCount === 2) {
@@ -117,6 +103,9 @@ export class DragDropManager {
 
     // Always allow drops into any inventory
     if (targetType === 'inventory') return true;
+
+    // Allow drops from shop to grid
+    if (sourceType === 'shop' && targetType === 'grid') return true;
 
     // Allow drops from inventory to grid
     if (sourceType === 'inventory' && targetType === 'grid') return true;
