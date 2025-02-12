@@ -138,6 +138,13 @@ function endCollisionPhase() {
 function updateDisplay() {
   document.getElementById('level').textContent = gameState.level;
   document.getElementById('tier').textContent = gameState.tier;
-  document.getElementById(`player${gameState.currentPlayer}-current-tachyons`).textContent = gameState.currentTachyons;
-  document.getElementById(`player${gameState.currentPlayer}-max-tachyons`).textContent = gameState.maxTachyons;
+  
+  // Update tachyon displays for both players
+  document.getElementById('player1-current-tachyons').textContent = gameState.player1Tachyons;
+  document.getElementById('player1-max-tachyons').textContent = gameState.maxTachyons;
+  
+  if (gameState.playerCount === 2) {
+    document.getElementById('player2-current-tachyons').textContent = gameState.player2Tachyons;
+    document.getElementById('player2-max-tachyons').textContent = gameState.maxTachyons;
+  }
 }

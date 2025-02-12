@@ -82,6 +82,13 @@ export class DragDropManager {
     const sourceType = this.getElementType(sourceParent);
     const targetType = this.getElementType(target);
 
+    // Check if player can afford tile if dragging from shop
+    if (sourceType === 'shop') {
+      if (!this.gameState.canAffordTile(draggingTile)) {
+        return false;
+      }
+    }
+
     // In 2 player mode, check player permissions
     if (this.gameState.playerCount === 2) {
       // Determine which player owns the source/target
