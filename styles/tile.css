@@ -16,7 +16,9 @@
   overflow: hidden;
   box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
 }
-
+.tile:hover {
+    overflow: visible;
+}
 /* Force-based styling */
 .tile[data-force="Matter"] {
   background: linear-gradient(135deg, 
