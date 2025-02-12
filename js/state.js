@@ -7,7 +7,7 @@ export class GameState {
     this.phase = 'preparation';
     
     // Initialize tachyons based on player count
-    this.maxTachyons = playerCount === 1 ? 6 : 3;
+    this.maxTachyons = playerCount === 1 ? 20 : 10;
     this.currentTachyons = this.maxTachyons;
   }
 
@@ -15,7 +15,7 @@ export class GameState {
     this.level++;
     if (this.level % 3 === 1) {
       this.tier++;
-      this.maxTachyons += (this.playerCount === 1 ? 2 : 1);
+      this.maxTachyons += (this.playerCount === 1 ? 4 : 2);
     }
     this.currentTachyons = this.maxTachyons;
   }
