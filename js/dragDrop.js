@@ -15,6 +15,13 @@ export class DragDropManager {
       }
 
       if (e.target.classList.contains('tile')) {
+        const cost = parseInt(e.target.dataset.cost);
+        // Only allow dragging from shop if player can afford it
+        if (e.target.closest('#shop-tiles') && !this.gameState.canSpendTachyons(cost)) {
+          e.preventDefault();
+          return;
+        }
+        
         e.target.classList.add('dragging');
         e.dataTransfer.setData('text/plain', e.target.id);
       }
@@ -53,7 +60,12 @@ export class DragDropManager {
       const tileId = e.dataTransfer.getData('text/plain');
       const tile = document.getElementById(tileId);
       
-      if (this.isValidDropTarget(target) && this.gridManager.isValidPlacement(target)) {
+      if (tile && this.isValidDropTarget(target) && this.gridManager.isValidPlacement(target)) {
+        // Check if tile is coming from shop and deduct cost
+        if (tile.closest('#shop-tiles')) {
+          const cost = parseInt(tile.dataset.cost);
+          if (!this.gameState.spendTachyons(cost)) return;
+        }
         target.appendChild(tile);
       }
     });
@@ -70,6 +82,19 @@ export class DragDropManager {
     const sourceParent = draggingTile.parentElement;
     const sourceType = this.getElementType(sourceParent);
     const targetType = this.getElementType(target);
+
+    // Allow drops from shop to inventory
+    if (sourceType === 'shop' && targetType === 'inventory') {
+      const targetPlayer = this.getOwningPlayer(target);
+      // Allow shop to inventory drops for any player
+      return true;
+    }
+
+    // Allow drops from shop to grid (current player only)
+    if (sourceType === 'shop' && targetType === 'grid') {
+      const targetPlayer = this.getOwningPlayer(target);
+      return targetPlayer === this.gameState.currentPlayer;
+    }
 
     // In 2 player mode, check player permissions
     if (this.gameState.playerCount === 2) {
@@ -92,9 +117,6 @@ export class DragDropManager {
 
     // Always allow drops into any inventory
     if (targetType === 'inventory') return true;
-
-    // Allow drops from shop to grid
-    if (sourceType === 'shop' && targetType === 'grid') return true;
 
     // Allow drops from inventory to grid
     if (sourceType === 'inventory' && targetType === 'grid') return true;

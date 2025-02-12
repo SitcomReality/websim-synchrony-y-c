@@ -23,12 +23,13 @@ export class TileManager {
     };
   }
 
-  createTileElement(id, { name, force, state, attack, health }) {
+  createTileElement(id, { name, force, state, attack, health, cost }) {
     const tile = document.createElement('div');
     tile.id = id;
     tile.className = 'tile';
     tile.dataset.force = force;
     tile.dataset.state = state;
+    tile.dataset.cost = cost;
     tile.setAttribute('draggable', 'true');
     
     tile.innerHTML = `
@@ -39,6 +40,7 @@ export class TileManager {
         <span class="attack">A:${attack}</span>
         <span class="health">H:${health}</span>
       </div>
+      <div class="cost">${cost}⚡</div>
     `;
 
     return tile;

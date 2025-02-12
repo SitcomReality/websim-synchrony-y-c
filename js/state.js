@@ -11,6 +11,19 @@ export class GameState {
     this.currentTachyons = this.maxTachyons;
   }
 
+  // Returns true if player can afford cost, false otherwise
+  canSpendTachyons(amount) {
+    return this.currentTachyons >= amount;
+  }
+
+  spendTachyons(amount) {
+    if (this.canSpendTachyons(amount)) {
+      this.currentTachyons -= amount;
+      return true;
+    }
+    return false;
+  }
+
   advanceLevel() {
     this.level++;
     if (this.level % 3 === 1) {
@@ -18,14 +31,6 @@ export class GameState {
       this.maxTachyons += (this.playerCount === 1 ? 2 : 1);
     }
     this.currentTachyons = this.maxTachyons;
-  }
-
-  spendTachyons(amount) {
-    if (this.currentTachyons >= amount) {
-      this.currentTachyons -= amount;
-      return true;
-    }
-    return false;
   }
 
   switchPlayer() {
