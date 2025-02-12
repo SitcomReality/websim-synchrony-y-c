@@ -1,184 +1,194 @@
 :root {
-  --primary-color: #2a2a35;
-  --secondary-color: #454557;
-  --accent-color: #7171d1;
+  --primary-color: #0a0a1a;
+  --secondary-color: rgba(25, 25, 60, 0.9);
+  --accent-color: #6f42c1;
+  --rift-color: #ff6b6b;
   --text-color: #e0e0ff;
-  --border-color: #555577;
+  --border-color: #4a4a8f;
   
-  --grid-cell-size: 80px;
-  --grid-gap: 4px;
+  --grid-cell-size: 100px;
+  --grid-gap: 8px;
+  
+  --hologram-teal: rgba(0, 255, 255, 0.15);
+  --hologram-pink: rgba(255, 0, 255, 0.15);
 }
 
 body {
-  margin: 0;
-  padding: 20px;
-  background: var(--primary-color);
+  background: 
+    radial-gradient(circle at 50% 50%, var(--primary-color) 0%, #00001a 100%),
+    url('cosmic-fractals.jpg') center/cover;
   color: var(--text-color);
-  font-family: Arial, sans-serif;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
+  font-family: 'Oxanium', sans-serif;
+  text-transform: uppercase;
 }
 
-#start-screen {
+#title-container {
+  position: relative;
   text-align: center;
-  padding: 40px;
+  margin-bottom: 3rem;
 }
 
-#start-screen button {
-  font-size: 1.2em;
-  margin: 10px;
-  padding: 10px 20px;
-  background: var(--accent-color);
-  border: none;
-  color: white;
-  cursor: pointer;
-  border-radius: 4px;
+.title-icon {
+  width: 120px;
+  filter: drop-shadow(0 0 20px var(--accent-color));
+  animation: rift-pulse 2s infinite;
 }
 
-#game-screen {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+h1 {
+  font-size: 3.5rem;
+  letter-spacing: 0.3em;
+  margin: 1rem 0;
+  text-shadow: 0 0 30px var(--accent-color);
 }
 
-#stats {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 20px;
-  background: var(--secondary-color);
-  border-radius: 4px;
-}
-
-#level-display {
-  text-align: center;
-  font-size: 1.2em;
-}
-
-.level {
-  margin-right: 20px;
-}
-
-.tachyons {
-  background: rgba(0,0,0,0.2);
-  padding: 10px;
-  border-radius: 4px;
-  font-size: 1.2em;
-}
-
-.tachyon-symbol {
-  display: inline-block;
-  margin-right: 4px;
-  transform: scale(1.2);
-}
-
-#game-area {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0;
-}
-
-#controls {
-  text-align: center;
-  padding: 10px;
-}
-#bottom-section {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-button {
-  background: var(--accent-color);
-  color: white;
-  border: none;
-  padding: 8px 16px;
-  border-radius: 4px;
-  cursor: pointer;
-}
-
-button:hover {
-  filter: brightness(1.1);
-}
-
-button:disabled {
-  background: #666;
-  cursor: not-allowed;
-}
-
-.player-section {
-  opacity: 0.5;
-  transition: opacity 0.3s ease;
-  flex: 1;
-}
-
-.player-section.active {
-  opacity: 1;
-}
-
-body[data-players="2"] .player-section {
-  flex: 0 1 auto;
-}
-
-#inventory-placeholder {
-  width: calc(var(--grid-cell-size) + 20px);
-  display: none;
-}
-
-body[data-players="1"] #inventory-placeholder {
+.subtitle {
+  font-size: 1.2rem;
+  letter-spacing: 0.5em;
+  color: var(--rift-color);
   display: block;
+  margin-top: -0.5rem;
 }
 
-#end-phase, #end-turn {
-  display: none;
+.portal-btn {
+  position: relative;
+  background: linear-gradient(45deg, #2b2b6b, #4a4a8f);
+  border: 2px solid var(--accent-color);
+  padding: 1.5rem 3rem;
+  margin: 1rem;
+  font-size: 1.2rem;
+  transition: all 0.3s ease;
 }
 
-body[data-players="1"] #end-phase {
-  display: inline-block;
+.portal-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 40px var(--accent-color);
 }
 
-.current-player-1 #end-turn,
-.current-player-2 #end-phase {
-  display: inline-block;
+.portal-glow {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, var(--accent-color) 0%, transparent 70%);
+  opacity: 0.3;
+  animation: portal-glow 2s infinite;
 }
 
-#advance-combat {
-  background: var(--accent-color);
-  display: none;
+@keyframes rift-pulse {
+  0% { opacity: 0.8; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+  100% { opacity: 0.8; transform: scale(1); }
 }
 
-#battle-end-screen {
-  position: fixed;
-  top: 0;
+#dimensional-rift {
+  position: relative;
+  width: 120px;
+  height: 100%;
+  margin: 0 2rem;
+}
+
+.rift-core {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    var(--rift-color) 50%, 
+    transparent 100%);
+  opacity: 0.3;
+  animation: rift-glow 1.5s infinite;
+}
+
+.rift-aura {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 50%, 
+    var(--rift-color) 0%, 
+    transparent 70%);
+  opacity: 0.1;
+}
+
+@keyframes rift-glow {
+  0% { opacity: 0.3; }
+  50% { opacity: 0.6; }
+  100% { opacity: 0.3; }
+}
+
+.reality-plane {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 0 40px rgba(111, 66, 193, 0.3);
+}
+
+.reality-plane::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(45deg,
+    var(--hologram-teal),
+    var(--hologram-pink));
+  opacity: 0.1;
+  z-index: -1;
+}
+
+.world-border {
+  position: absolute;
   left: 0;
   right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.8);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
+  height: 4px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    var(--accent-color) 50%,
+    transparent 100%);
+  filter: drop-shadow(0 0 10px var(--accent-color));
 }
 
-#battle-end-screen h2 {
-  color: var(--text-color);
-  text-align: center;
-  margin-bottom: 20px;
-  font-size: 2em;
-}
+.world-border.bottom { bottom: -2px; }
+.world-border.top { top: -2px; }
 
-#battle-end-screen button {
-  font-size: 1.2em;
-  padding: 15px 30px;
-  background: var(--accent-color);
+.tile {
+  clip-path: polygon(5% 0, 95% 0, 100% 5%, 100% 95%, 95% 100%, 5% 100%, 0 95%, 0 5%);
   border: none;
-  color: white;
-  cursor: pointer;
-  border-radius: 4px;
+  box-shadow: 0 0 20px rgba(111, 66, 193, 0.3);
+  transition: all 0.3s ease, transform 0.2s;
 }
 
-#battle-end-screen button:hover {
-  filter: brightness(1.2);
+.tile:hover {
+  transform: scale(1.1) rotateZ(3deg);
+  z-index: 100;
+  box-shadow: 0 0 40px var(--accent-color);
+}
+
+.quantum-bazaar {
+  background: rgba(25, 25, 60, 0.5);
+  border: 2px solid var(--accent-color);
+  border-radius: 8px;
+  backdrop-filter: blur(5px);
+}
+
+.emerald-pulse {
+  animation: emerald-pulse 2s infinite;
+}
+
+@keyframes emerald-pulse {
+  0% { box-shadow: 0 0 10px #2afc98; }
+  50% { box-shadow: 0 0 30px #2afc98; }
+  100% { box-shadow: 0 0 10px #2afc98; }
+}
+
+.particle-field {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: 
+    radial-gradient(circle at 50% 50%, 
+      rgba(111, 66, 193, 0.1) 0%, 
+      transparent 100%);
+  animation: particle-drift 20s linear infinite;
+}
+
+@keyframes particle-drift {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }

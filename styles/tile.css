@@ -1,7 +1,7 @@
 .tile {
   width: var(--grid-cell-size);
   height: var(--grid-cell-size);
-  border: 2px solid var(--border-color);
+  border: 1px solid var(--force-border);
   border-radius: 4px;
   cursor: grab;
   user-select: none;
@@ -16,19 +16,27 @@
   color: white;
   text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
   overflow:hidden;
+  background: 
+    linear-gradient(145deg,
+      rgba(255,255,255,0.1),
+      rgba(0,0,0,0.2)),
+    var(--force-gradient);
 }
 
 /* Force-based styling */
 .tile[data-force="Matter"] {
-  background: linear-gradient(135deg, #4a4a7f 0%, #2a2a4f 100%);
+  --force-gradient: linear-gradient(45deg, #4a4a7f, #2a2a4f);
+  --force-border: #6f42c1;
 }
 
 .tile[data-force="Energy"] {
-  background: linear-gradient(135deg, #7f4a4a 0%, #4f2a2a 100%);
+  --force-gradient: linear-gradient(45deg, #7f4a4a, #4f2a2a);
+  --force-border: #ff6b6b;
 }
 
 .tile[data-force="Aether"] {
-  background: linear-gradient(135deg, #4a7f4a 0%, #2a4f2a 100%);
+  --force-gradient: linear-gradient(45deg, #4a7f4a, #2a4f2a);
+  --force-border: #2afc98;
 }
 
 /* State-based styling */
@@ -38,6 +46,13 @@
 
 .tile[data-state="Chaotic"] {
   border-style: dashed;
+  animation: chaotic-pulse 1.5s infinite;
+}
+
+@keyframes chaotic-pulse {
+  0% { filter: hue-rotate(0deg); }
+  50% { filter: hue-rotate(180deg); }
+  100% { filter: hue-rotate(0deg); }
 }
 
 body[data-phase="collision"] .tile {
@@ -79,9 +94,15 @@ body[data-phase="collision"] .tile {
 }
 
 .tile .name {
-  font-size: 0.8em;
+  font-size: 0.7em;
   text-align: center;
-  padding: 2px 4px;
+  background: linear-gradient(to right, 
+    transparent 0%, 
+    rgba(0,0,0,0.3) 50%, 
+    transparent 100%);
+  padding: 4px 8px;
+  border-radius: 3px;
+  text-shadow: 1px 1px 2px black;
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
@@ -89,10 +110,32 @@ body[data-phase="collision"] .tile {
   white-space: nowrap;
   text-overflow: ellipsis;
 }
+
 .tile:hover .name {
   background: inherit;
   border: inherit;
   width: auto;
+}
+
+.tile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(45deg,
+    transparent 40%,
+    rgba(255,255,255,0.1) 50%,
+    transparent 60%);
+  pointer-events: none;
+  opacity: 0.3;
+}
+
+.tile:hover::after {
+  animation: hologram-scan 1.5s infinite;
+}
+
+@keyframes hologram-scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
 }
 
 .tile .stats {
