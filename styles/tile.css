@@ -18,6 +18,10 @@
 }
 .tile:hover {
     overflow: visible;
+    z-index: 9;
+}
+.grid-cell .tile:hover {
+    margin-left:-4px;
 }
 /* Force-based styling */
 .tile[data-force="Matter"] {
