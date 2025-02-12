@@ -6,34 +6,15 @@
   <link rel="stylesheet" href="styles/tile.css">
   <link rel="stylesheet" href="styles/shop.css">
   <link rel="stylesheet" href="styles/inventory.css">
-  <!-- New cosmic background image -->
-  <img src="cosmic-fractals.jpg" style="display:none" alt="Cosmic fractal background pattern">
 </head>
 <body>
   <div id="start-screen">
-    <div id="title-container">
-      <img src="dimensional-rift.png" alt="Dimensional Rift Icon" class="title-icon">
-      <h1>SYNCHRONY<br><span class="subtitle">Y-C BRANCH</span></h1>
-    </div>
-    <div class="mode-select">
-      <button onclick="startGame(1)" class="portal-btn">
-        <span class="portal-glow"></span>
-        SINGULARITY MODE
-      </button>
-      <button onclick="startGame(2)" class="portal-btn">
-        <span class="portal-glow"></span>
-        QUANTUM ENTANGLEMENT
-      </button>
-    </div>
+    <h1>Synchrony Y-C</h1>
+    <button onclick="startGame(1)">1 Player</button>
+    <button onclick="startGame(2)">2 Players</button>
   </div>
 
   <div id="game-screen" style="display:none">
-    <div id="cosmic-backdrop">
-      <div class="timeline-strand"></div>
-      <div class="timeline-strand delayed"></div>
-      <div class="particle-field"></div>
-    </div>
-
     <div id="stats">
       <div id="player1-tachyons" class="tachyons">
         <span class="tachyon-symbol">⚡</span> <span id="player1-current-tachyons">3</span>/<span id="player1-max-tachyons">3</span>
@@ -48,37 +29,25 @@
     </div>
 
     <div id="game-area">
-      <!-- Player 1 Section -->
-      <div id="player1-inventory" class="inventory hologram-panel"></div>
+      <div id="player1-inventory" class="inventory"></div>
       <div id="player1-section" class="player-section active">
-        <div id="player1-grid" class="grid reality-plane">
-          <div class="world-border bottom"></div>
-        </div>
+        <div id="player1-grid" class="grid"></div>
       </div>
-
-      <!-- Central Rift -->
-      <div id="dimensional-rift">
-        <div class="rift-core"></div>
-        <div class="rift-aura"></div>
-        <img src="quantum-flare.gif" alt="Collapsing reality visual" class="rift-visual">
-      </div>
-
-      <!-- Player 2 Section -->
       <div id="player2-section" class="player-section" style="display:none">
-        <div id="player2-grid" class="grid reality-plane inverted">
-          <div class="world-border top"></div>
-        </div>
+        <div id="player2-grid" class="grid"></div>
       </div>
-      <div id="player2-inventory" class="inventory hologram-panel" style="display:none"></div>
+      <div id="player2-inventory" class="inventory" style="display:none"></div>
       <div id="inventory-placeholder"></div>
     </div>
 
+
+
     <div id="bottom-section">
-      <div id="shop" class="shop quantum-bazaar">
+      <div id="shop" class="shop">
         <div id="shop-tiles"></div>
-        <button id="refresh-shop" class="emerald-pulse">Refresh Timeline (1⚡)</button>
+        <button id="refresh-shop">Refresh Shop (1 Tachyon)</button>
       </div>
-      <div id="opponent-grid" class="grid reality-plane inverted" style="display:none"></div>
+      <div id="opponent-grid" class="grid" style="display:none"></div>
     </div>
 
     <div id="controls">

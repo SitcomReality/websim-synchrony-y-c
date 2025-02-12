@@ -1,20 +1,58 @@
 #shop {
-  background: var(--secondary-color);
-  padding: 10px;
-  border-radius: 4px;
+  background: rgba(30, 30, 70, 0.8);
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: var(--timeline-glow);
+  backdrop-filter: var(--reality-blur);
+  position: relative;
+}
+
+#shop::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(135deg,
+    rgba(100, 100, 255, 0.5) 0%,
+    transparent 50%,
+    rgba(255, 100, 255, 0.5) 100%
+  );
+  border-radius: 14px;
+  z-index: -1;
+  opacity: 0.3;
+  animation: shopGlow 4s ease-in-out infinite;
+}
+
+@keyframes shopGlow {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.5; }
 }
 
 #shop-tiles {
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
-  margin-bottom: 10px;
+  margin-bottom: 20px;
+  justify-content: center;
 }
 
 .shop-tile {
   cursor: pointer;
+  transition: transform 0.3s ease;
 }
 
 .shop-tile:hover {
-  transform: translateY(-4px);
+  transform: translateY(-4px) scale(1.05);
+}
+
+#shop button {
+  width: 100%;
+  font-size: 1.1em;
+  background: linear-gradient(135deg,
+    var(--accent-color) 0%,
+    #6a6adf 50%,
+    var(--accent-color) 100%
+  );
 }

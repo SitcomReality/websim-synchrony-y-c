@@ -3,24 +3,92 @@
   grid-template-columns: repeat(12, var(--grid-cell-size));
   grid-template-rows: repeat(3, var(--grid-cell-size));
   gap: var(--grid-gap);
-  padding: 10px;
-  background: var(--secondary-color);
-  border-radius: 4px;
+  padding: 20px;
+  background: rgba(30, 30, 70, 0.8);
+  border-radius: 12px;
+  box-shadow: var(--timeline-glow);
+  backdrop-filter: var(--reality-blur);
+  position: relative;
+  z-index: 1;
+}
+
+body[data-players="2"] .grid {
+  grid-template-columns: repeat(6, var(--grid-cell-size));
 }
 
 .grid-cell {
-  background: rgba(0,0,0,0.2);
+  background: rgba(0, 0, 0, 0.3);
   border: 2px solid var(--border-color);
-  border-radius: 4px;
+  border-radius: 8px;
   transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.grid-cell::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.1) 0%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  pointer-events: none;
 }
 
 .grid-cell.valid-drop {
-  background: rgba(0,255,0,0.1);
-  border-color: #7f7;
+  background: rgba(0, 255, 0, 0.1);
+  border-color: rgba(0, 255, 0, 0.5);
+  box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
 }
 
 .grid-cell.invalid-drop {
-  background: rgba(255,0,0,0.1);
-  border-color: #f77;
+  background: rgba(255, 0, 0, 0.1);
+  border-color: rgba(255, 0, 0, 0.5);
+  box-shadow: 0 0 10px rgba(255, 0, 0, 0.3);
+}
+
+#opponent-grid {
+  position: relative;
+  transform: perspective(1000px) rotateX(2deg);
+  transform-origin: center bottom;
+}
+
+body[data-phase="collision"] #opponent-grid::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(180deg,
+    rgba(255, 100, 100, 0.1) 0%,
+    transparent 50%
+  );
+  pointer-events: none;
+  border-radius: 12px;
+}
+
+body[data-phase="collision"] .player-section .grid {
+  transform: perspective(1000px) rotateX(-2deg);
+  transform-origin: center top;
+}
+
+body[data-phase="collision"] .player-section .grid::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(0deg,
+    rgba(100, 100, 255, 0.1) 0%,
+    transparent 50%
+  );
+  pointer-events: none;
+  border-radius: 12px;
 }
