@@ -28,5 +28,19 @@ export const tier1Tiles = [
     health: 4,
     cost: 3,
     tier: 1
+  },
+  {
+    id: 10004,
+    name: "Matter Catalyst",
+    force: "Matter",
+    state: "Chaotic",
+    attack: 2,
+    health: 2,
+    cost: 3,
+    tier: 1,
+    deathEffect: {
+      type: 'buffMatterAttack',
+      amount: 2
+    }
   }
 ];

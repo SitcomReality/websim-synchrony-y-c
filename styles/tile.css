@@ -102,6 +102,21 @@
   }
 }
 
+@keyframes buff-flash {
+  0% {
+    filter: brightness(1);
+    transform: scale(1);
+  }
+  50% {
+    filter: brightness(1.5) sepia(1) hue-rotate(280deg);
+    transform: scale(1.1);
+  }
+  100% {
+    filter: brightness(1);
+    transform: scale(1);
+  }
+}
+
 .tile .name {
   font-size: 0.8em;
   text-align: center;

@@ -222,10 +222,59 @@ export class CombatManager {
     tiles.forEach(tile => {
       const health = parseInt(tile.querySelector('.health').textContent.split(':')[1], 10);
       if (health < 1) {
+        // Check for death effects before removing the tile
+        this.handleDeathEffects(tile);
+        
         tile.style.transition = 'opacity 0.5s';
         tile.style.opacity = '0';
         setTimeout(() => tile.remove(), 500);
       }
+    });
+  }
+
+  handleDeathEffects(deadTile) {
+    // Find the original tile template to check for death effects
+    const tileId = parseInt(deadTile.id.split('-')[1]);
+    const template = this.tileManager.allTiles.find(t => t.id === tileId);
+    
+    if (!template?.deathEffect) return;
+
+    switch (template.deathEffect.type) {
+      case 'buffMatterAttack':
+        this.applyMatterAttackBuff(deadTile, template.deathEffect.amount);
+        break;
+    }
+  }
+
+  applyMatterAttackBuff(deadTile, amount) {
+    // Determine which team the dead tile belonged to
+    const isOpponentTile = !!deadTile.closest('#opponent-grid');
+    
+    // Get all grids for the relevant team
+    let relevantGrids = [];
+    if (isOpponentTile) {
+      relevantGrids = [this.gridManager.grids.opponent];
+    } else {
+      relevantGrids = [this.gridManager.grids.player1];
+      if (this.gameState.playerCount === 2) {
+        relevantGrids.push(this.gridManager.grids.player2);
+      }
+    }
+
+    // Find and buff all Matter tiles on the relevant team's grids
+    relevantGrids.forEach(grid => {
+      const matterTiles = Array.from(grid.querySelectorAll('.tile')).filter(tile => {
+        return tile.dataset.force === 'Matter';
+      });
+
+      matterTiles.forEach(tile => {
+        const attackSpan = tile.querySelector('.attack');
+        const currentAttack = parseInt(attackSpan.textContent.split(':')[1]);
+        attackSpan.textContent = `A:${currentAttack + amount}`;
+        
+        // Add visual feedback for the buff
+        tile.style.animation = 'buff-flash 0.5s ease';
+      });
     });
   }
 
