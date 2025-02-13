@@ -28,12 +28,6 @@
       </div>
     </div>
 
-    <div id="controls-top">
-      <button id="pass-to-player1" class="player-control-btn" style="display:none">Pass Control to Player 1</button>
-      <button id="end-phase">End Preparation Phase</button>
-      <button id="pass-to-player2" class="player-control-btn" style="display:none">Pass Control to Player 2</button>
-    </div>
-
     <div id="game-area">
       <div id="player1-inventory" class="inventory"></div>
       <div id="player1-section" class="player-section active">
@@ -45,16 +39,22 @@
       <div id="player2-inventory" class="inventory" style="display:none"></div>
       <div id="inventory-placeholder"></div>
     </div>
+    <div id="controls-top">
+      <button id="pass-to-player1" class="player-control-btn" style="display:none">Pass Control to Player 1</button>
+      
+      <button id="pass-to-player2" class="player-control-btn" style="display:none">Pass Control to Player 2</button>
+    </div>
 
     <div id="bottom-section">
       <div id="shop" class="shop">
-        <div id="shop-tiles"></div>
         <button id="refresh-shop">Refresh Shop (1 Tachyon)</button>
+        <div id="shop-tiles"></div>
       </div>
       <div id="opponent-grid" class="grid" style="display:none"></div>
     </div>
 
     <div id="controls-bottom">
+      <button id="end-phase">End Preparation Phase</button>
       <button id="advance-combat" style="display:none">Advance Combat</button>
     </div>
   </div>
