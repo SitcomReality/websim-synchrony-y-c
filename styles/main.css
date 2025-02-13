@@ -28,6 +28,9 @@ body {
     var(--cosmic-gradient);
   background-attachment: fixed;
   position: relative;
+    background: url(https://v423t1uiej4kh0_menlo.c.websim.ai/bg02.webp?v=46);
+    background-size: 100% 110%;
+    background-position-y: -100px;
 }
 
 body::before {
