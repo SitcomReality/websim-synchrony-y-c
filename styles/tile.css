@@ -5,198 +5,157 @@
   border-radius: 8px;
   cursor: grab;
   user-select: none;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
   position: relative;
   transition: all 0.3s ease;
   color: white;
   text-shadow: 0 0 8px rgba(0, 0, 0, 0.8);
   overflow: hidden;
   box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
-}
-.tile:hover {
-    overflow: visible;
-    z-index: 9;
-}
-.grid-cell .tile:hover {
-    margin-left:-4px;
-}
-/* Force-based styling */
-.tile[data-force="Matter"] {
-  background: linear-gradient(135deg, 
-    rgba(74, 74, 127, 0.9) 0%, 
-    rgba(42, 42, 79, 0.9) 100%
-  );
-  box-shadow: 0 0 20px rgba(74, 74, 127, 0.3);
+  background: rgba(0, 0, 0, 0.5);
+  display: grid;
+  grid-template-rows: 1fr auto;
 }
 
-.tile[data-force="Energy"] {
-  background: linear-gradient(135deg, 
-    rgba(127, 74, 74, 0.9) 0%, 
-    rgba(79, 42, 42, 0.9) 100%
-  );
-  box-shadow: 0 0 20px rgba(127, 74, 74, 0.3);
+.tile .sprite {
+  width: 100%;
+  height: 100%;
+  background-image: url('/sprites_chars_small.png');
+  background-size: 800% 800%;  /* 8x8 sprites */
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  transition: transform 0.3s ease;
 }
 
-.tile[data-force="Aether"] {
-  background: linear-gradient(135deg, 
-    rgba(74, 127, 74, 0.9) 0%, 
-    rgba(42, 79, 42, 0.9) 100%
-  );
-  box-shadow: 0 0 20px rgba(74, 127, 74, 0.3);
+.tile .compact-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0, 0, 0, 0.7);
+  padding: 4px;
+  display: grid;
+  grid-template-rows: auto auto;
+  gap: 2px;
 }
 
-/* State-based styling */
+.tile .compact-info .name {
+  font-size: 0.7em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+}
+
+.tile .compact-info .stats {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8em;
+  padding: 0 4px;
+}
+
+.tile .detailed-info {
+  display: none;
+  position: absolute;
+  left: -20px;
+  right: -20px;
+  top: -20px;
+  bottom: -20px;
+  background: rgba(0, 0, 0, 0.95);
+  border: 2px solid var(--border-color);
+  border-radius: 12px;
+  padding: 10px;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.tile:hover .detailed-info {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto auto;
+  gap: 8px;
+}
+
+.tile:hover .sprite {
+  transform: scale(1.5);
+}
+
+.tile .force-state {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.2em;
+}
+
+.tile .cost {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(0, 0, 0, 0.8);
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.tile .detailed-info .name {
+  font-size: 1em;
+  text-align: center;
+  font-weight: bold;
+}
+
+.tile .detailed-info .stats {
+  display: flex;
+  justify-content: space-around;
+  font-size: 0.9em;
+}
+
+.tile .description {
+  font-size: 0.8em;
+  color: #aaa;
+  text-align: center;
+  padding: 8px;
+}
+
+.tile.attacking {
+  z-index: 1000;
+}
+
+.tile.attacking .detailed-info {
+  display: none !important;
+}
+
+.tile[data-force="Matter"] { 
+  border-color: rgba(74, 74, 127, 0.9); 
+}
+
+.tile[data-force="Energy"] { 
+  border-color: rgba(127, 74, 74, 0.9); 
+}
+
+.tile[data-force="Aether"] { 
+  border-color: rgba(74, 127, 74, 0.9); 
+}
+
 .tile[data-state="Stable"]::before {
   content: '';
   position: absolute;
   inset: 0;
   background: repeating-linear-gradient(
     45deg,
-    rgba(255, 255, 255, 0.1),
-    rgba(255, 255, 255, 0.1) 10px,
+    rgba(255, 255, 255, 0.05),
+    rgba(255, 255, 255, 0.05) 10px,
     transparent 10px,
     transparent 20px
   );
+  pointer-events: none;
 }
 
 .tile[data-state="Chaotic"]::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h20L0 20z' fill='rgba(255,255,255,0.1)'/%3E%3C/svg%3E");
+  background: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h20L0 20z' fill='rgba(255,255,255,0.05)'/%3E%3C/svg%3E");
   animation: chaos 8s linear infinite;
+  pointer-events: none;
 }
 
 @keyframes chaos {
   from { background-position: 0 0; }
   to { background-position: 40px 40px; }
-}
-
-.tile.dragging {
-  opacity: 0.7;
-  cursor: grabbing;
-  transform: scale(1.05);
-  box-shadow: 0 0 30px rgba(100, 100, 255, 0.3);
-}
-
-.tile.attacking {
-  animation: attack-animation 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-  z-index: 100;
-}
-
-@keyframes attack-animation {
-  0% {
-    transform: translate(0, 0) scale(1);
-    filter: brightness(1);
-  }
-  50% {
-    transform: translate(var(--attack-translate-x), var(--attack-translate-y)) scale(1.2);
-    filter: brightness(1.5);
-  }
-  100% {
-    transform: translate(0, 0) scale(1);
-    filter: brightness(1);
-  }
-}
-
-@keyframes buff-flash {
-  0% {
-    filter: brightness(1);
-    transform: scale(1);
-  }
-  50% {
-    filter: brightness(1.5) sepia(1) hue-rotate(280deg);
-    transform: scale(1.1);
-  }
-  100% {
-    filter: brightness(1);
-    transform: scale(1);
-  }
-}
-
-.tile .name {
-  font-size: 0.8em;
-  text-align: center;
-  padding: 4px 8px;
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 90%;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  background: rgba(0, 0, 0, 0.5);
-  border-radius: 4px;
-  transition: all 0.3s ease;
-}
-
-.tile:hover .name {
-  background: rgba(0, 0, 0, 0.8);
-  width: auto;
-  z-index: 2;
-}
-
-.tile .stats {
-  position: absolute;
-  bottom: 4px;
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  padding: 0 8px;
-  font-size: 0.9em;
-  background: rgba(0, 0, 0, 0.5);
-}
-
-.tile .attack {
-  color: #ff9999;
-  text-shadow: 0 0 8px rgba(255, 0, 0, 0.5);
-}
-
-.tile .health {
-  color: #99ff99;
-  text-shadow: 0 0 8px rgba(0, 255, 0, 0.5);
-}
-
-.tile .force,
-.tile .state {
-  position: absolute;
-  top: 4px;
-  font-size: 0.7em;
-  background: rgba(0, 0, 0, 0.5);
-  padding: 2px 6px;
-  border-radius: 4px;
-}
-
-.tile .force {
-  left: 4px;
-}
-
-.tile .state {
-  right: 4px;
-}
-
-.tile .cost {
-  position: absolute;
-  bottom: -24px;
-  width: 100%;
-  text-align: center;
-  font-size: 0.9em;
-  color: var(--text-color);
-  text-shadow: 0 0 8px rgba(0, 0, 0, 0.8);
-  background: rgba(0, 0, 0, 0.5);
-  padding: 2px 0;
-  border-radius: 0 0 8px 8px;
-}
-
-.tile .cost .tachyon-symbol {
-  margin-left: 2px;
-  display: inline-block;
-  animation: pulse 2s ease-in-out infinite;
-}
-
-@keyframes pulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.1); }
 }
