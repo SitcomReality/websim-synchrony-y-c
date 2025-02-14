@@ -23,76 +23,46 @@ export class TileManager {
     };
   }
 
-  createTileElement(id, { name, force, state, attack, health, cost, spriteX, spriteY }) {
+  createTileElement(id, { name, faction, state, attack, health, cost, spriteX, spriteY, deathEffect }) {
     const tile = document.createElement('div');
     tile.id = id;
     tile.className = 'tile';
-    tile.dataset.force = force;
+    tile.dataset.faction = faction;
     tile.dataset.state = state;
-    tile.dataset.cost = cost || 1; // Default cost is 1
+    tile.dataset.cost = cost || 1;
     tile.setAttribute('draggable', 'true');
     
-    // Create sprite element
+    // Create sprite div with background positioning
     const sprite = document.createElement('div');
     sprite.className = 'sprite';
     sprite.style.backgroundPosition = `-${spriteX}px -${spriteY}px`;
     
-    // Create compact info layout
-    const compactInfo = document.createElement('div');
-    compactInfo.className = 'compact-info';
-    compactInfo.innerHTML = `
-      <span class="name">${name}</span>
+    // Basic info and stats
+    tile.innerHTML = `
+      ${sprite.outerHTML}
       <div class="stats">
-        <span class="attack">⚔️${attack}</span>
-        <span class="health">❤️${health}</span>
-      </div>
-    `;
-
-    // Create detailed info for hover
-    const detailedInfo = document.createElement('div');
-    detailedInfo.className = 'detailed-info';
-    detailedInfo.innerHTML = `
-      <div class="force-state">
-        <span class="force">${this.getForceIcon(force)}</span>
-        <span class="state">${this.getStateIcon(state)}</span>
+        <span class="attack">A:${attack}</span>
+        <span class="health">H:${health}</span>
       </div>
       <div class="cost">${cost || 1}⚡</div>
-      <div class="name">${name}</div>
-      <div class="stats">
-        <span class="attack">Attack: ${attack}</span>
-        <span class="health">Health: ${health}</span>
-      </div>
-      <div class="description">
-        ${this.getDescription(force, state)}
+      <div class="tile-hover-details">
+        <div class="hover-sprite" style="background-position: -${spriteX * 2}px -${spriteY * 2}px"></div>
+        <div class="name">${name}</div>
+        <div class="state">${state}</div>
+        ${deathEffect ? `<div class="effects">Death: ${this.getEffectDescription(deathEffect)}</div>` : ''}
       </div>
     `;
-
-    tile.appendChild(sprite);
-    tile.appendChild(compactInfo);
-    tile.appendChild(detailedInfo);
 
     return tile;
   }
 
-  getForceIcon(force) {
-    const icons = {
-      'Matter': '🌍',
-      'Energy': '⚡',
-      'Aether': '✨'
-    };
-    return icons[force] || force;
-  }
-
-  getStateIcon(state) {
-    const icons = {
-      'Stable': '🔒',
-      'Chaotic': '🌀'
-    };
-    return icons[state] || state;
-  }
-
-  getDescription(force, state) {
-    return `A ${state.toLowerCase()} ${force.toLowerCase()} entity from a parallel timeline.`;
+  getEffectDescription(effect) {
+    switch(effect.type) {
+      case 'buffMatterAttack':
+        return `Give +${effect.amount} attack to friendly Matter units`;
+      default:
+        return '';
+    }
   }
 
   getAvailableTiers(currentTier) {

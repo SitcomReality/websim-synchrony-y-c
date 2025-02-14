@@ -5,157 +5,172 @@
   border-radius: 8px;
   cursor: grab;
   user-select: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
   position: relative;
   transition: all 0.3s ease;
   color: white;
   text-shadow: 0 0 8px rgba(0, 0, 0, 0.8);
   overflow: hidden;
   box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
-  background: rgba(0, 0, 0, 0.5);
-  display: grid;
-  grid-template-rows: 1fr auto;
+  background: rgba(0, 0, 0, 0.6);
 }
 
 .tile .sprite {
+  position: absolute;
   width: 100%;
   height: 100%;
   background-image: url('/sprites_chars_small.png');
-  background-size: 800% 800%;  /* 8x8 sprites */
-  background-repeat: no-repeat;
-  image-rendering: pixelated;
-  transition: transform 0.3s ease;
-}
-
-.tile .compact-info {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: rgba(0, 0, 0, 0.7);
-  padding: 4px;
-  display: grid;
-  grid-template-rows: auto auto;
-  gap: 2px;
-}
-
-.tile .compact-info .name {
-  font-size: 0.7em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  text-align: center;
-}
-
-.tile .compact-info .stats {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.8em;
-  padding: 0 4px;
-}
-
-.tile .detailed-info {
-  display: none;
-  position: absolute;
-  left: -20px;
-  right: -20px;
-  top: -20px;
-  bottom: -20px;
-  background: rgba(0, 0, 0, 0.95);
-  border: 2px solid var(--border-color);
-  border-radius: 12px;
-  padding: 10px;
-  z-index: 100;
-  pointer-events: none;
-}
-
-.tile:hover .detailed-info {
-  display: grid;
-  grid-template-rows: auto auto 1fr auto auto;
-  gap: 8px;
+  background-size: 512px 512px;
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
 }
 
 .tile:hover .sprite {
-  transform: scale(1.5);
+  opacity: 1;
 }
 
-.tile .force-state {
+/* Faction colors */
+.tile[data-faction="Green"] {
+  box-shadow: 0 0 15px rgba(0, 255, 0, 0.2);
+}
+
+.tile[data-faction="Purple"] {
+  box-shadow: 0 0 15px rgba(255, 0, 255, 0.2);
+}
+
+.tile[data-faction="Orange"] {
+  box-shadow: 0 0 15px rgba(255, 165, 0, 0.2);
+}
+
+.tile[data-faction="Blue"] {
+  box-shadow: 0 0 15px rgba(0, 0, 255, 0.2);
+}
+
+.tile-hover-details {
+  display: none;
+  position: absolute;
+  z-index: 100;
+  width: 200px;
+  background: rgba(0, 0, 0, 0.9);
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  padding: 10px;
+  pointer-events: none;
+  transform: translate(-50%, -100%);
+  top: -10px;
+  left: 50%;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.tile:hover .tile-hover-details {
+  display: block;
+}
+
+.tile-hover-details .hover-sprite {
+  width: 128px;
+  height: 128px;
+  margin: 0 auto;
+  background-image: url('/sprites_chars_small.png');
+  background-size: 1024px 1024px;
+}
+
+.tile-hover-details .name {
+  font-size: 1.2em;
+  margin: 10px 0;
+  text-align: center;
+}
+
+.tile-hover-details .effects {
+  font-size: 0.9em;
+  color: #aaa;
+  margin-top: 5px;
+}
+
+.tile-hover-details .state {
+  font-style: italic;
+  color: #888;
+  font-size: 0.8em;
+}
+
+.tile .stats {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
   display: flex;
   justify-content: space-between;
-  font-size: 1.2em;
+  padding: 4px 8px;
+  background: rgba(0, 0, 0, 0.7);
+  font-size: 1em;
+  z-index: 2;
+}
+
+.tile .attack {
+  color: #ff9999;
+  text-shadow: 0 0 8px rgba(255, 0, 0, 0.5);
+}
+
+.tile .health {
+  color: #99ff99;
+  text-shadow: 0 0 8px rgba(0, 255, 0, 0.5);
 }
 
 .tile .cost {
   position: absolute;
-  top: 8px;
-  right: 8px;
-  background: rgba(0, 0, 0, 0.8);
-  padding: 4px 8px;
+  top: 4px;
+  right: 4px;
+  background: rgba(0, 0, 0, 0.7);
+  padding: 2px 6px;
   border-radius: 4px;
-}
-
-.tile .detailed-info .name {
-  font-size: 1em;
-  text-align: center;
-  font-weight: bold;
-}
-
-.tile .detailed-info .stats {
-  display: flex;
-  justify-content: space-around;
   font-size: 0.9em;
+  z-index: 2;
 }
 
-.tile .description {
-  font-size: 0.8em;
-  color: #aaa;
-  text-align: center;
-  padding: 8px;
+.tile.dragging {
+  opacity: 0.7;
+  cursor: grabbing;
+  transform: scale(1.05);
+  box-shadow: 0 0 30px rgba(100, 100, 255, 0.3);
 }
 
-.tile.attacking {
-  z-index: 1000;
+@keyframes attack-animation {
+  0% {
+    transform: translate(0, 0) scale(1);
+    filter: brightness(1);
+  }
+  50% {
+    transform: translate(var(--attack-translate-x), var(--attack-translate-y)) scale(1.2);
+    filter: brightness(1.5);
+  }
+  100% {
+    transform: translate(0, 0) scale(1);
+    filter: brightness(1);
+  }
 }
 
-.tile.attacking .detailed-info {
-  display: none !important;
-}
-
-.tile[data-force="Matter"] { 
-  border-color: rgba(74, 74, 127, 0.9); 
-}
-
-.tile[data-force="Energy"] { 
-  border-color: rgba(127, 74, 74, 0.9); 
-}
-
-.tile[data-force="Aether"] { 
-  border-color: rgba(74, 127, 74, 0.9); 
-}
-
-.tile[data-state="Stable"]::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(
-    45deg,
-    rgba(255, 255, 255, 0.05),
-    rgba(255, 255, 255, 0.05) 10px,
-    transparent 10px,
-    transparent 20px
-  );
-  pointer-events: none;
-}
-
-.tile[data-state="Chaotic"]::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h20L0 20z' fill='rgba(255,255,255,0.05)'/%3E%3C/svg%3E");
-  animation: chaos 8s linear infinite;
-  pointer-events: none;
+@keyframes buff-flash {
+  0% {
+    filter: brightness(1);
+    transform: scale(1);
+  }
+  50% {
+    filter: brightness(1.5) sepia(1) hue-rotate(280deg);
+    transform: scale(1.1);
+  }
+  100% {
+    filter: brightness(1);
+    transform: scale(1);
+  }
 }
 
 @keyframes chaos {
   from { background-position: 0 0; }
   to { background-position: 40px 40px; }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
 }
