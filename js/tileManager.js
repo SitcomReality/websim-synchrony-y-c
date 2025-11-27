@@ -23,46 +23,37 @@ export class TileManager {
     };
   }
 
-  createTileElement(id, { name, faction, state, attack, health, cost, spriteX, spriteY, deathEffect }) {
+  createTileElement(id, { name, force, state, attack, health, cost }) {
     const tile = document.createElement('div');
     tile.id = id;
     tile.className = 'tile';
-    tile.dataset.faction = faction;
+    tile.dataset.force = force;
     tile.dataset.state = state;
-    tile.dataset.cost = cost || 1;
+    tile.dataset.cost = cost || 1; // Default cost is 1
     tile.setAttribute('draggable', 'true');
     
-    // Create sprite div with background positioning
-    const sprite = document.createElement('div');
-    sprite.className = 'sprite';
-    sprite.style.backgroundPosition = `-${spriteX}px -${spriteY}px`;
-    
-    // Basic info and stats
     tile.innerHTML = `
-      ${sprite.outerHTML}
-      <div class="stats">
-        <span class="attack">A:${attack}</span>
-        <span class="health">H:${health}</span>
-      </div>
-      <div class="cost">${cost || 1}⚡</div>
-      <div class="tile-hover-details">
-        <div class="hover-sprite" style="background-position: -${spriteX * 2}px -${spriteY * 2}px"></div>
-        <div class="name">${name}</div>
+      <div class="force-icon"></div>
+      <div class="card-header">
+        <div class="force">${force}</div>
         <div class="state">${state}</div>
-        ${deathEffect ? `<div class="effects">Death: ${this.getEffectDescription(deathEffect)}</div>` : ''}
       </div>
+      <div class="name">${name}</div>
+      <div class="visual-container"></div>
+      <div class="stats">
+        <div class="stat-box attack-stat" title="Attack">
+            <span class="stat-icon">⚔</span>
+            <span class="stat-value">${attack}</span>
+        </div>
+        <div class="stat-box health-stat" title="Health">
+            <span class="stat-icon">♥</span>
+            <span class="stat-value">${health}</span>
+        </div>
+      </div>
+      <div class="cost-badge">${cost || 1}</div>
     `;
 
     return tile;
-  }
-
-  getEffectDescription(effect) {
-    switch(effect.type) {
-      case 'buffMatterAttack':
-        return `Give +${effect.amount} attack to friendly Matter units`;
-      default:
-        return '';
-    }
   }
 
   getAvailableTiers(currentTier) {

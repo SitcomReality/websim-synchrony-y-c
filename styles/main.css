@@ -1,311 +1,291 @@
 :root {
-  --primary-color: #0a0a1f;
-  --secondary-color: #1a1a3f;
-  --accent-color: #4a4aaf;
-  --text-color: #e0e0ff;
-  --border-color: #3a3a7f;
-  --grid-cell-size: 80px;
-  --grid-gap: 4px;
+  /* Colors */
+  --bg-deep: #030407;
+  --bg-panel: rgba(10, 15, 30, 0.85);
+  --bg-element: rgba(20, 30, 50, 0.6);
   
-  /* New theme variables */
-  --timeline-glow: 0 0 20px rgba(100, 100, 255, 0.2);
-  --cosmic-gradient: linear-gradient(135deg, #1a1a4f 0%, #2a2a6f 50%, #1a1a4f 100%);
-  --reality-blur: blur(30px);
+  --accent-cyan: #00f3ff;
+  --accent-purple: #bc13fe;
+  --accent-pink: #ff0055;
+  --accent-green: #00ff9d;
+  --accent-gold: #ffd700;
+  
+  --text-main: #e0f0ff;
+  --text-dim: #7a8aa0;
+  
+  --border-light: rgba(255, 255, 255, 0.1);
+  --border-glow: rgba(0, 243, 255, 0.5);
+
+  /* Dimensions */
+  --grid-cell-size: 90px;
+  --grid-gap: 8px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+
+  /* Effects */
+  --glass-blur: blur(16px);
+  --shadow-glow: 0 0 20px rgba(0, 243, 255, 0.15);
+  --font-ui: 'Rajdhani', sans-serif;
+  --font-head: 'Orbitron', sans-serif;
 }
 
 body {
   margin: 0;
-  padding: 20px;
-  background: var(--primary-color);
-  color: var(--text-color);
-  font-family: 'Segoe UI', Arial, sans-serif;
+  padding: 0;
+  background-color: var(--bg-deep);
+  color: var(--text-main);
+  font-family: var(--font-ui);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   background-image: 
-    radial-gradient(circle at 20% 20%, rgba(100, 100, 255, 0.1) 0%, transparent 50%),
-    radial-gradient(circle at 80% 80%, rgba(255, 100, 255, 0.1) 0%, transparent 50%),
-    var(--cosmic-gradient);
+    linear-gradient(to bottom, rgba(3, 4, 7, 0.8), rgba(3, 4, 7, 0.4)),
+    url(https://v423t1uiej4kh0_menlo.c.websim.ai/bg02.webp?v=46);
+  background-size: cover;
+  background-position: center bottom;
   background-attachment: fixed;
-  position: relative;
-    background: url(https://v423t1uiej4kh0_menlo.c.websim.ai/bg02.webp?v=46);
-    background-size: 100% 110%;
-    background-position-y: -100px;
+  overflow-x: hidden;
+}
+
+/* Animations */
+@keyframes hud-scan {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 0% 100%; }
 }
 
 body::before {
   content: '';
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   background: 
-    radial-gradient(1px 1px at 40px 60px, #fff, rgba(0,0,0,0)) 0 0/150px 150px,
-    radial-gradient(1px 1px at 90px 40px, #fff, rgba(0,0,0,0)) 50px 50px/150px 150px;
-  opacity: 0.1;
+    linear-gradient(rgba(0, 243, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 243, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
   pointer-events: none;
-  animation: drift 180s linear infinite;
+  z-index: 0;
 }
 
-@keyframes drift {
-  from { transform: translate(0, 0); }
-  to { transform: translate(-150px, -150px); }
-}
-
+/* Start Screen */
 #start-screen {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--bg-panel);
+  padding: 60px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-glow);
+  box-shadow: 0 0 50px rgba(0, 0, 0, 0.8), inset 0 0 30px rgba(0, 243, 255, 0.1);
+  backdrop-filter: var(--glass-blur);
   text-align: center;
-  padding: 40px;
-  background: rgba(20, 20, 50, 0.8);
-  border-radius: 20px;
-  box-shadow: var(--timeline-glow);
-  backdrop-filter: var(--reality-blur);
+  z-index: 100;
+  min-width: 300px;
 }
 
 #start-screen h1 {
-  font-size: 3em;
-  margin-bottom: 40px;
-  background: linear-gradient(to right, #fff, #88f, #fff);
+  font-family: var(--font-head);
+  font-weight: 900;
+  font-size: 3.5rem;
+  margin: 0 0 40px 0;
+  background: linear-gradient(180deg, #fff, var(--accent-cyan));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  text-shadow: 0 0 20px rgba(100, 100, 255, 0.5);
+  text-shadow: 0 0 20px rgba(0, 243, 255, 0.5);
+  letter-spacing: 2px;
+  text-transform: uppercase;
 }
 
 #start-screen button {
-  font-size: 1.2em;
+  width: 200px;
   margin: 10px;
-  padding: 15px 30px;
-  background: var(--accent-color);
-  border: none;
-  color: white;
-  cursor: pointer;
-  border-radius: 8px;
-  transition: all 0.3s ease;
-  box-shadow: 0 0 10px rgba(100, 100, 255, 0.3);
+  font-size: 1.2rem;
 }
 
-#start-screen button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 0 20px rgba(100, 100, 255, 0.5);
-}
-
+/* Game Screen Layout */
 #game-screen {
+  position: relative;
+  z-index: 1;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 15px;
+  height: 100vh;
+  box-sizing: border-box;
 }
 
+/* Stats Bar */
 #stats {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  padding: 20px;
-  background: rgba(30, 30, 70, 0.8);
-  border-radius: 12px;
-  box-shadow: var(--timeline-glow);
-  backdrop-filter: var(--reality-blur);
+  background: var(--bg-panel);
+  border-top: 2px solid var(--accent-cyan);
+  border-bottom: 1px solid var(--border-light);
+  padding: 10px 30px;
+  backdrop-filter: var(--glass-blur);
+  clip-path: polygon(0 0, 100% 0, 98% 100%, 2% 100%);
 }
 
 #level-display {
-  text-align: center;
-  font-size: 1.2em;
-  background: rgba(0, 0, 0, 0.3);
-  padding: 10px 20px;
-  border-radius: 8px;
-  box-shadow: inset 0 0 10px rgba(100, 100, 255, 0.2);
-}
-
-.tachyons {
-  background: rgba(0, 0, 0, 0.3);
-  padding: 10px 20px;
-  border-radius: 8px;
-  font-size: 1.2em;
-  box-shadow: inset 0 0 10px rgba(100, 100, 255, 0.2);
-}
-
-#game-area {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 20px;
-  position: relative;
-  z-index: 1;
-  min-height: 300px;
-}
-
-body[data-phase="preparation"] #game-area::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -40px;
-  height: 2px;
-  background: linear-gradient(90deg, 
-    transparent 0%, 
-    rgba(100, 100, 255, 0.5) 20%, 
-    rgba(100, 100, 255, 0.5) 80%, 
-    transparent 100%
-  );
-  box-shadow: 0 0 20px rgba(100, 100, 255, 0.3);
-}
-
-body[data-phase="collision"] #game-area::after {
-  content: '';
-  position: absolute;
-  left: 10%;
-  right: 10%;
-  top: 50%;
-  height: 3px;
-  background: linear-gradient(90deg, 
-    transparent 0%, 
-    rgba(255, 100, 100, 0.5) 20%, 
-    rgba(255, 100, 100, 0.5) 80%, 
-    transparent 100%
-  );
-  box-shadow: 0 0 20px rgba(255, 100, 100, 0.3);
-  animation: pulsate 2s ease-in-out infinite;
-}
-
-@keyframes pulsate {
-  0%, 100% { opacity: 0.3; }
-  50% { opacity: 0.8; }
-}
-
-#controls-top {
-  text-align: center;
-  padding: 20px;
-  display: flex;
-  gap: 20px;
-  justify-content: center;
-  align-items: center;
-  margin-bottom: 20px;
-}
-
-#controls-bottom {
-  text-align: center;
-  padding: 20px;
-  display: flex;
-  gap: 20px;
-  justify-content: center;
-  align-items: center;
-}
-
-#controls {
-  display: none;
-}
-
-button {
-  background: var(--accent-color);
-  color: white;
-  border: none;
-  padding: 12px 24px;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 0 10px rgba(100, 100, 255, 0.3);
-  font-size: 1em;
-}
-
-button:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 0 20px rgba(100, 100, 255, 0.5);
-}
-
-button:disabled {
-  background: #444;
-  cursor: not-allowed;
-  transform: none;
-  box-shadow: none;
-  opacity: 0.5;
-}
-
-#end-phase {
-  font-size: 1.4em;
-  padding: 16px 32px;
-  background: linear-gradient(135deg, 
-    var(--accent-color) 0%,
-    #8a4aff 50%,
-    var(--accent-color) 100%
-  );
-  border: 2px solid rgba(255, 255, 255, 0.2);
-  position: relative;
-  overflow: hidden;
-}
-
-#end-phase:hover {
-  transform: translateY(-4px) scale(1.05);
-  box-shadow: 
-    0 0 30px rgba(100, 100, 255, 0.5),
-    0 0 60px rgba(138, 74, 255, 0.3);
-  border-color: rgba(255, 255, 255, 0.4);
-}
-
-#end-phase::before {
-  content: '';
-  position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  background: radial-gradient(
-    circle,
-    rgba(255, 255, 255, 0.2) 0%,
-    transparent 60%
-  );
-  opacity: 0;
-  transform: scale(0.5);
-  transition: all 0.5s ease;
-}
-
-#end-phase:hover::before {
-  opacity: 1;
-  transform: scale(1);
-}
-
-.player-control-btn {
-  background: linear-gradient(135deg,
-    rgba(100, 100, 255, 0.8) 0%,
-    rgba(138, 74, 255, 0.8) 100%
-  );
-  font-size: 1.1em;
-  padding: 14px 28px;
-}
-
-.player-control-btn:hover:not(:disabled) {
-  background: linear-gradient(135deg,
-    rgba(120, 120, 255, 0.9) 0%,
-    rgba(158, 94, 255, 0.9) 100%
-  );
-}
-
-#battle-end-screen {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(10, 10, 30, 0.95);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  z-index: 1000;
-  backdrop-filter: var(--reality-blur);
+  font-family: var(--font-head);
+}
+
+.level {
+  font-size: 1.5rem;
+  color: var(--accent-cyan);
+  font-weight: 700;
+}
+
+.tier {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.tachyons {
+  font-family: var(--font-head);
+  font-size: 1.4rem;
+  color: var(--accent-gold);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+}
+
+/* Main Game Area */
+#game-area {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  perspective: 1000px;
+}
+
+.player-section {
+  transition: all 0.5s ease;
+}
+
+/* Controls */
+#controls-top, #controls-bottom {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  pointer-events: none; /* Let clicks pass through container */
+}
+#controls-top > *, #controls-bottom > * {
+  pointer-events: auto;
+}
+
+/* Button Styles */
+button {
+  font-family: var(--font-head);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s ease;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+
+/* Standard Action Button */
+button {
+  background: rgba(0, 243, 255, 0.1);
+  color: var(--accent-cyan);
+  border: 1px solid var(--accent-cyan);
+  padding: 12px 24px;
+}
+
+button:hover:not(:disabled) {
+  background: var(--accent-cyan);
+  color: #000;
+  box-shadow: 0 0 20px rgba(0, 243, 255, 0.4);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  filter: grayscale(1);
+}
+
+/* End Phase / Launch Button */
+#end-phase {
+  background: linear-gradient(135deg, var(--accent-pink) 0%, #a00040 100%);
+  color: white;
+  font-size: 1.4rem;
+  font-weight: 800;
+  padding: 20px 60px;
+  border: none;
+  text-shadow: 0 2px 0 rgba(0,0,0,0.5);
+  box-shadow: 0 0 30px rgba(255, 0, 85, 0.3);
+  clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);
+}
+
+#end-phase:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 0 50px rgba(255, 0, 85, 0.6);
+  background: linear-gradient(135deg, #ff1a6d 0%, #c00050 100%);
+}
+
+#advance-combat {
+  background: var(--accent-gold);
+  color: black;
+  font-weight: 800;
+}
+
+/* Player Switch Buttons */
+.player-control-btn {
+  font-size: 0.9rem;
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--text-dim);
+  color: var(--text-dim);
+}
+
+.player-control-btn:hover:not(:disabled) {
+  background: var(--text-main);
+  color: black;
+  border-color: white;
+}
+
+/* Inventory Placeholder */
+#inventory-placeholder {
+  width: calc(var(--grid-cell-size) * 0.8 * 2 + var(--grid-gap));
+  visibility: hidden;
+  display: block;
+}
+body[data-players="2"] #inventory-placeholder {
+  display: none;
+}
+
+/* Battle End Screen */
+#battle-end-screen {
+  background: rgba(3, 4, 7, 0.95);
+  backdrop-filter: blur(20px);
 }
 
 #battle-end-screen h2 {
-  color: var(--text-color);
-  text-align: center;
-  margin-bottom: 40px;
-  font-size: 2.5em;
-  text-shadow: 0 0 20px rgba(100, 100, 255, 0.5);
+  font-family: var(--font-head);
+  color: var(--accent-cyan);
+  font-size: 3rem;
+  text-transform: uppercase;
+  letter-spacing: 4px;
 }
 
 #battle-end-screen button {
   font-size: 1.2em;
   padding: 20px 40px;
-  background: var(--accent-color);
-  box-shadow: 0 0 20px rgba(100, 100, 255, 0.3);
+  background: var(--accent-cyan);
+  box-shadow: 0 0 20px rgba(0, 243, 255, 0.3);
 }
 
 .player-section {
