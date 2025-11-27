@@ -259,7 +259,7 @@ export class CombatManager {
 
   cleanupDeadTiles(tiles) {
     tiles.forEach(tile => {
-      const health = parseInt(tile.querySelector('.health').textContent.split(':')[1], 10);
+      const health = this.getTileHealth(tile);
       if (health < 1) {
         // Check for death effects before removing the tile
         this.handleDeathEffects(tile);
@@ -300,19 +300,21 @@ export class CombatManager {
       }
     }
 
-    // Find and buff all Matter tiles on the relevant team's grids
+    // Find and buff all Matter tiles on the relevant team's grids (use helpers to avoid DOM assumptions)
     relevantGrids.forEach(grid => {
       const matterTiles = Array.from(grid.querySelectorAll('.tile')).filter(tile => {
         return tile.dataset.force === 'Matter';
       });
 
       matterTiles.forEach(tile => {
-        const attackSpan = tile.querySelector('.attack');
-        const currentAttack = parseInt(attackSpan.textContent.split(':')[1]);
-        attackSpan.textContent = `A:${currentAttack + amount}`;
-        
-        // Add visual feedback for the buff
-        tile.style.animation = 'buff-flash 0.5s ease';
+        const currentAttack = this.getTileAttack(tile) || 0;
+        this.setTileAttack(tile, currentAttack + amount);
+
+        // Visual feedback for the buff (simple pulse)
+        tile.animate(
+          [{ transform: 'scale(1)' }, { transform: 'scale(1.08)' }, { transform: 'scale(1)' }],
+          { duration: 400, easing: 'ease-out' }
+        );
       });
     });
   }
@@ -321,12 +323,8 @@ export class CombatManager {
     const playerTiles = this.getTeamTiles('player');
     const opponentTiles = this.getTeamTiles('opponent');
 
-    const playerHasAttackers = playerTiles.some(tile => 
-      parseInt(tile.querySelector('.attack').textContent.split(':')[1]) > 0
-    );
-    const opponentHasAttackers = opponentTiles.some(tile => 
-      parseInt(tile.querySelector('.attack').textContent.split(':')[1]) > 0
-    );
+    const playerHasAttackers = playerTiles.some(tile => this.getTileAttack(tile) > 0);
+    const opponentHasAttackers = opponentTiles.some(tile => this.getTileAttack(tile) > 0);
 
     if ((!playerTiles.length && !opponentTiles.length) || 
         (!playerHasAttackers && !opponentHasAttackers)) {
