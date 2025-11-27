@@ -102,15 +102,56 @@ export class CombatManager {
   addTilesToQueue(grid, team) {
     grid.querySelectorAll(".tile").forEach((tile) => {
       if (document.body.contains(tile)) {
-        const attack = parseInt(tile.querySelector('.attack').textContent.split(':')[1], 10);
+        const attack = this.getTileAttack(tile);
         if (attack > 0) {
-          this.attackQueue.push({
-            tile,
-            team,
-          });
+          this.attackQueue.push({ tile, team });
         }
       }
     });
+  }
+
+  // Helper: read attack value from tile safely (data attribute > attack stat element > 0)
+  getTileAttack(tile) {
+    if (!tile) return 0;
+    // Prefer dataset.attack (set for opponents or programmatic changes)
+    const ds = tile.dataset.attack;
+    if (ds != null && ds !== '') return parseInt(ds, 10) || 0;
+
+    // Fallback: look for .attack-stat .stat-value or legacy .attack element
+    const elStat = tile.querySelector('.attack-stat .stat-value') || tile.querySelector('.attack');
+    if (elStat && elStat.textContent) return parseInt(elStat.textContent.replace(/\D/g, ''), 10) || 0;
+
+    return 0;
+  }
+
+  // Helper: read health value from tile safely
+  getTileHealth(tile) {
+    if (!tile) return 0;
+    const ds = tile.dataset.health;
+    if (ds != null && ds !== '') return parseInt(ds, 10) || 0;
+    const elStat = tile.querySelector('.health-stat .stat-value') || tile.querySelector('.health');
+    if (elStat && elStat.textContent) return parseInt(elStat.textContent.replace(/\D/g, ''), 10) || 0;
+    return 0;
+  }
+
+  // Helper: write health back to tile (updates dataset and visible element)
+  setTileHealth(tile, value) {
+    if (!tile) return;
+    tile.dataset.health = value;
+    const elStat = tile.querySelector('.health-stat .stat-value') || tile.querySelector('.health');
+    if (elStat) {
+      elStat.textContent = `${value}`;
+    }
+  }
+
+  // Helper: write attack back to tile (updates dataset and visible element)
+  setTileAttack(tile, value) {
+    if (!tile) return;
+    tile.dataset.attack = value;
+    const elStat = tile.querySelector('.attack-stat .stat-value') || tile.querySelector('.attack');
+    if (elStat) {
+      elStat.textContent = `${value}`;
+    }
   }
 
   findTarget(attacker, team) {
@@ -171,10 +212,10 @@ export class CombatManager {
   async performAttack(attacker, target) {
     this.isProcessing = true;
 
-    const attackerAttack = parseInt(attacker.querySelector('.attack').textContent.split(':')[1], 10);
-    const attackerHealth = parseInt(attacker.querySelector('.health').textContent.split(':')[1], 10);
-    const targetAttack = parseInt(target.querySelector('.attack').textContent.split(':')[1], 10);
-    const targetHealth = parseInt(target.querySelector('.health').textContent.split(':')[1], 10);
+    const attackerAttack = this.getTileAttack(attacker);
+    const attackerHealth = this.getTileHealth(attacker);
+    const targetAttack = this.getTileAttack(target);
+    const targetHealth = this.getTileHealth(target);
 
     const newAttackerHealth = attackerHealth - (targetAttack || 0); 
     const newTargetHealth = targetHealth - attackerAttack;
@@ -200,8 +241,8 @@ export class CombatManager {
         attacker.style.removeProperty("--attack-translate-x");
         attacker.style.removeProperty("--attack-translate-y");
 
-        this.updateTileHealth(attacker, newAttackerHealth);
-        this.updateTileHealth(target, newTargetHealth);
+        this.setTileHealth(attacker, newAttackerHealth);
+        this.setTileHealth(target, newTargetHealth);
 
         this.cleanupDeadTiles([attacker, target]);
 
@@ -212,10 +253,8 @@ export class CombatManager {
   }
 
   updateTileHealth(tile, newHealth) {
-    const healthSpan = tile.querySelector(".health");
-    if (healthSpan) {
-      healthSpan.textContent = `H:${newHealth}`;
-    }
+    // kept for backward compatibility; prefer setTileHealth
+    this.setTileHealth(tile, newHealth);
   }
 
   cleanupDeadTiles(tiles) {
