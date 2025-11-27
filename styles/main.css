@@ -263,8 +263,15 @@ button:disabled {
 
 /* Battle End Screen */
 #battle-end-screen {
+  position: fixed;
+  inset: 0;
   background: rgba(3, 4, 7, 0.95);
   backdrop-filter: blur(20px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
 }
 
 #battle-end-screen h2 {
@@ -273,6 +280,8 @@ button:disabled {
   font-size: 3rem;
   text-transform: uppercase;
   letter-spacing: 4px;
+  text-align: center;
+  margin-bottom: 24px;
 }
 
 #battle-end-screen button {

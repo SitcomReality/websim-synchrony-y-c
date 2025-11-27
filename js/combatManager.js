@@ -402,10 +402,52 @@ export class CombatManager {
   }
 
   returnToStartScreen() {
+    // Clear any ongoing combat state
+    this.attackQueue = [];
+    this.isProcessing = false;
+
+    // Hide game UI and show start screen
     document.getElementById('game-screen').style.display = 'none';
     document.getElementById('start-screen').style.display = 'block';
+
+    // Reset phase and player dataset/classes
     document.body.dataset.phase = 'preparation';
     document.body.dataset.players = '1';
     document.body.className = '';
+
+    // Reset core UI elements to their default states
+    const opponentGridEl = document.getElementById('opponent-grid');
+    const shopEl = document.getElementById('shop');
+    const endPhaseBtn = document.getElementById('end-phase');
+    const advanceCombatBtn = document.getElementById('advance-combat');
+    const passP1Btn = document.getElementById('pass-to-player1');
+    const passP2Btn = document.getElementById('pass-to-player2');
+
+    if (opponentGridEl) opponentGridEl.style.display = 'none';
+    if (shopEl) shopEl.style.display = 'block';
+    if (endPhaseBtn) endPhaseBtn.style.display = 'inline-block';
+    if (advanceCombatBtn) advanceCombatBtn.style.display = 'none';
+    if (passP1Btn) { passP1Btn.style.display = 'none'; passP1Btn.disabled = false; }
+    if (passP2Btn) { passP2Btn.style.display = 'none'; passP2Btn.disabled = false; }
+
+    // Clear grids and inventories so the next game starts fresh
+    const gridIds = ['player1-grid', 'player2-grid', 'opponent-grid'];
+    gridIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.innerHTML = '';
+    });
+
+    const inventoryIds = ['player1-inventory', 'player1-inventory-right', 'player2-inventory'];
+    inventoryIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.innerHTML = '';
+    });
+
+    const shopTiles = document.getElementById('shop-tiles');
+    if (shopTiles) shopTiles.innerHTML = '';
+
+    // Remove any leftover battle end overlay if still present
+    const endScreen = document.getElementById('battle-end-screen');
+    if (endScreen) endScreen.remove();
   }
 }

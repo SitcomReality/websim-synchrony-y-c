@@ -18,7 +18,25 @@ window.startGame = (playerCount) => {
   document.getElementById('start-screen').style.display = 'none';
   document.getElementById('game-screen').style.display = 'block';
   document.body.dataset.players = playerCount;
-  
+
+  // Reset core UI to preparation state for any new game
+  document.body.dataset.phase = 'preparation';
+  document.getElementById('shop').style.display = 'block';
+  document.getElementById('opponent-grid').style.display = 'none';
+  document.getElementById('end-phase').style.display = 'inline-block';
+  document.getElementById('advance-combat').style.display = 'none';
+
+  // Reset player sections and inventories visibility
+  document.getElementById('player2-section').style.display = 'none';
+  document.getElementById('player2-inventory').style.display = 'none';
+  document.getElementById('player2-tachyons').style.display = 'none';
+  document.getElementById('pass-to-player1').style.display = 'none';
+  document.getElementById('pass-to-player2').style.display = 'none';
+  document.getElementById('pass-to-player1').disabled = false;
+  document.getElementById('pass-to-player2').disabled = false;
+  document.body.classList.remove('current-player-1', 'current-player-2');
+  document.querySelectorAll('.player-section').forEach(section => section.classList.remove('active'));
+
   if (playerCount === 2) {
     document.getElementById('player2-section').style.display = 'block';
     document.getElementById('player2-inventory').style.display = 'grid';
@@ -32,6 +50,9 @@ window.startGame = (playerCount) => {
     
     // Initially disable Player 1's button since they start
     document.getElementById('pass-to-player1').disabled = true;
+  } else {
+    // In 1 player mode, ensure player1-section is active
+    document.querySelector('#player1-section').classList.add('active');
   }
 
   initGame(playerCount);
