@@ -258,14 +258,8 @@ button:disabled {
 }
 
 /* Inventory Placeholder */
-#inventory-placeholder {
-  width: calc(var(--grid-cell-size) * 0.8 * 2 + var(--grid-gap));
-  visibility: hidden;
-  display: block;
-}
-body[data-players="2"] #inventory-placeholder {
-  display: none;
-}
+/* Removed old placeholder sizing; now using a real right-side inventory */
+/* #inventory-placeholder rules deleted */
 
 /* Battle End Screen */
 #battle-end-screen {
@@ -330,6 +324,8 @@ body[data-players="2"] #inventory-placeholder {
   margin-top: 20px;
 }
 
+/* Removed old inventory-placeholder visibility rules since it's now a real inventory */
+/*
 #inventory-placeholder {
   width: calc(var(--grid-cell-size) * 0.8 * 2 + var(--grid-gap));
   visibility: hidden;
@@ -339,7 +335,9 @@ body[data-players="2"] #inventory-placeholder {
 body[data-players="1"] #inventory-placeholder {
   display: block;
 }
+*/
 
 body[data-players="1"] #game-area {
-  justify-content: space-between;
+  /* Keep items centered so the player grid aligns visually with the opponent grid */
+  justify-content: center;
 }

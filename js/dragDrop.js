@@ -173,7 +173,7 @@ export class DragDropManager {
 
   getOwningPlayer(element) {
     if (!element) return null;
-    if (element.closest('#player1-grid, #player1-inventory')) return 1;
+    if (element.closest('#player1-grid, #player1-inventory, #player1-inventory-right')) return 1;
     if (element.closest('#player2-grid, #player2-inventory')) return 2;
     return null;
   }

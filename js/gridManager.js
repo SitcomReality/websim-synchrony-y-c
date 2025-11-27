@@ -20,8 +20,14 @@ export class GridManager {
 
   initializeInventories() {
     const inventory1 = document.getElementById('player1-inventory');
-    const columns = this.playerCount === 1 ? 2 : 1;
+    // In 1-player mode, each side of the grid is a single column of 3 cells
+    const columns = this.playerCount === 1 ? 1 : 1;
     this.createInventoryCells(inventory1, columns, 3);
+
+    if (this.playerCount === 1) {
+      const inventoryRight = document.getElementById('player1-inventory-right');
+      this.createInventoryCells(inventoryRight, 1, 3);
+    }
 
     if (this.playerCount === 2) {
       const inventory2 = document.getElementById('player2-inventory');

@@ -11,9 +11,15 @@
   grid-template-rows: repeat(3, calc(var(--grid-cell-size) * 0.9));
 }
 
-#player1-inventory {
-  grid-template-columns: repeat(2, calc(var(--grid-cell-size) * 0.9));
+#player1-inventory,
+#player1-inventory-right {
+  grid-template-columns: calc(var(--grid-cell-size) * 0.9);
   border-right: 2px solid var(--accent-cyan);
+}
+
+#player1-inventory-right {
+  border-right: none;
+  border-left: 2px solid var(--accent-cyan);
 }
 
 body[data-players="2"] #player1-inventory,
